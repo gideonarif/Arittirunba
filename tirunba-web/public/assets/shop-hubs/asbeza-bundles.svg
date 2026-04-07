@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="280" viewBox="0 0 640 280" fill="none" role="img" aria-label="Asbeza bundles">
+  <defs>
+    <linearGradient id="a" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#50ac40"/>
+      <stop offset="100%" style="stop-color:#1a6b2e"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="280" rx="20" fill="url(#a)"/>
+  <ellipse cx="480" cy="200" rx="120" ry="40" fill="#fff" fill-opacity="0.12"/>
+  <circle cx="140" cy="130" r="36" fill="#fbe6e8"/>
+  <circle cx="220" cy="110" r="28" fill="#fcf8e6"/>
+  <circle cx="290" cy="140" r="32" fill="#e9f9f1"/>
+  <path d="M400 90c20 0 36 28 36 62s-16 62-36 62-36-28-36-62 16-62 36-62z" fill="#fff" fill-opacity="0.2"/>
+  <rect x="96" y="180" width="200" height="56" rx="12" fill="#fff" fill-opacity="0.25"/>
+</svg>

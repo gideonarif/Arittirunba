@@ -1,0 +1,34 @@
+---
+description: Tirunba UI must use tirunba-web/src/design-system — no ad-hoc primitives or raw tokens in pages
+alwaysApply: true
+---
+
+# Design system is the only UI surface
+
+Applies to the **tirunba-web** Next.js app (`tirunba-web/src/…`).
+
+## Imports
+
+- **Pages, layouts, route components, `components/site`, `components/streaming`, and `lib`**: import UI only from `@/design-system/*` (e.g. `@/design-system/buttons`, `@/design-system/input-fields`, `@/design-system/top-navigation`, `@/design-system/patterns`).
+- **Do not** add new `import … from "@/components/ui/…"` in those areas. Implementations live under `src/components/ui` and are re-exported through `src/design-system/` barrels.
+- **Composed / domain blocks** (footer, cards, shop filters, heroes): import from `@/design-system/patterns` unless a dedicated primitive folder already covers it.
+
+## No duplicated primitives in feature code
+
+- Do **not** implement new buttons, inputs, dropdowns, checkboxes, radios, toggles, search fields, pagination, avatars, or top-nav chrome inside page or feature files.
+- If something is missing: add or extend **one** component in `tirunba-web/src/components/ui`, then export it from the correct `tirunba-web/src/design-system/<area>/index.ts` (or `patterns` if it is a composed block).
+
+## Styling
+
+- Prefer **design tokens** over magic values: `dsColor`, `dsTypo`, `dsSpace`, `dsShadow` from `@/design-system/color|typography|spacing|effects`, and CSS variables from `tirunba-web/src/app/globals.css` (e.g. `var(--color-primary)`, `var(--shadow-e3)`).
+- Avoid raw hex font sizes and spacing in pages when a token or primitive already expresses the intent.
+
+## Quick reference
+
+```ts
+import Button from "@/design-system/buttons";
+import Input, { Textarea } from "@/design-system/input-fields";
+import { DetailBackNav } from "@/design-system/top-navigation";
+import { ShopHeroSearch } from "@/design-system/search";
+import { Footer, ShopProductCard } from "@/design-system/patterns";
+```

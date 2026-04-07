@@ -1,0 +1,17 @@
+/**
+ * Publications — Figma mobile `13:4690`, web layout.
+ * Server entry: `next/font` must not run inside `"use client"` (can break the route).
+ */
+
+import { Noto_Sans_Ethiopic } from "next/font/google";
+import PublicationsPageClient from "./PublicationsPageClient";
+
+const notoEthiopic = Noto_Sans_Ethiopic({
+  weight: "400",
+  subsets: ["ethiopic"],
+  display: "swap",
+});
+
+export default function PublicationsPage() {
+  return <PublicationsPageClient ethiopicClassName={notoEthiopic.className} />;
+}

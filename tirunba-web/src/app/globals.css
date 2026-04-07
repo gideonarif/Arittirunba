@@ -1,0 +1,192 @@
+@import "tailwindcss";
+
+/* ── Arif Design System — Color Tokens ─────────────────────────────────── */
+:root {
+  /* Primary Green */
+  --color-primary-light:   #eef7ec;
+  --color-primary:         #50ac40;
+  --color-primary-dark:    #083600;
+
+  /* Secondary Blue */
+  --color-secondary-light: #ecf7f9;
+  --color-secondary:       #3fa8be;
+  --color-secondary-dark:  #00252c;
+
+  /* Text */
+  --color-text-bold:       #012730;
+  --color-text-sub:        #5b7575;
+  --color-text-disabled-1: #acaead;
+  --color-text-disabled-2: #cccccc;
+  --color-text-white:      #ffffff;
+
+  /* Background & Stroke */
+  --color-stroke:          #e7e7e7;
+  --color-bg-2:            #f9f9f9;
+  --color-bg-1:            #f2f2f2;
+
+  /* Feedback — Error */
+  --color-error-light:     #fbe6e8;
+  --color-error:           #d00416;
+
+  /* Feedback — Warning */
+  --color-warning-light:   #fcf8e6;
+  --color-warning:         #dfb400;
+
+  /* Feedback — Success */
+  --color-success-light:   #e9f9f1;
+  --color-success:         #1fc16b;
+
+  /* Neutral canvas */
+  --color-neutral-bg:      #d7e7d9;
+
+  /* Site chrome — top marketing bar (Tirunba header) */
+  --gradient-site-top-bar: linear-gradient(90deg, #0a2618 0%, #0f3324 45%, #0d2818 100%);
+
+  /* Design-system index — distinct nav chips (not core brand primitives) */
+  --color-ds-showcase-typography: #9b59b6;
+  --color-ds-showcase-topnav: #388638;
+
+  /* Publications — magazine editorial rule (Figma 520:7155) */
+  --gradient-magazine-editorial-rule: linear-gradient(
+    90deg,
+    #d00416 0%,
+    #b32222 7.14%,
+    #972c29 14.29%,
+    #7c302d 21.43%,
+    #61312f 28.57%,
+    #463031 35.71%,
+    #292c31 42.86%,
+    #012730 50%,
+    #083836 57.14%,
+    #134a3a 64.29%,
+    #1e5d3e 71.43%,
+    #2a7040 78.57%,
+    #368342 85.71%,
+    #439842 92.86%,
+    #50ac40 100%
+  );
+
+  /* Backgrounds */
+  --background: #ffffff;
+  --foreground: #012730;
+
+  /**
+   * Height of the sticky block in SiteChrome: service tabs (64px) + green context bar.
+   * News subnav uses this for `top` so there is no empty band where content scrolls through.
+   */
+  --site-service-sticky-stack-height: 124px;
+
+  /** News subnav (type tabs ± search / back) inside the same sticky block as services — used for article sidebar `top`. */
+  --site-news-subnav-block-height: 7rem;
+  --site-news-page-sticky-offset: calc(
+    var(--site-service-sticky-stack-height) + var(--site-news-subnav-block-height)
+  );
+
+  /**
+   * Blogs hub — height of the sticky “active filters” strip below the service stack.
+   * Used so the filter sidebar sticks below it without overlapping (compact single-row bar; extra margin in calc allows chip wrap).
+   */
+  --blogs-active-filters-bar-height: 5.5rem;
+}
+
+/* ── Arif Design System — Effect / Shadow Tokens ───────────────────────── */
+:root {
+  --shadow-e0: 0px 0px 0px 0px rgba(27, 28, 29, 0);
+  --shadow-e1: 0px 2px 4px 0px rgba(27, 28, 29, 0.04);
+  --shadow-e2: 0px 16px 32px -12px rgba(88, 92, 95, 0.1);
+  --shadow-e3: 0px 16px 40px -8px rgba(88, 92, 95, 0.16);
+
+  /* Navbar service scroll chips */
+  --shadow-navbar-scroll-hover: 0px 12px 32px -8px rgba(80, 172, 64, 0.45);
+  --shadow-navbar-scroll-disabled: 0px 8px 24px -10px rgba(88, 92, 95, 0.12);
+
+  --shadow-site-sticky-stack: 0px 2px 8px rgba(0, 0, 0, 0.07);
+}
+
+/* ── Arif Design System — Spacing Tokens ───────────────────────────────── */
+:root {
+  --space-0:  4px;
+  --space-1:  8px;
+  --space-2:  16px;
+  --space-3:  24px;
+  --space-4:  32px;
+  --space-5:  40px;
+  --space-6:  48px;
+  --space-7:  64px;
+}
+
+/* ── Arif Design System — Typography Tokens (Poppins only) ─────────────── */
+:root {
+  /* Display */
+  --text-display-vbig-size:   72px;
+  --text-display-vbig-lh:     88px;
+  --text-display-vbig-weight: 600;
+
+  --text-display-big-size:    48px;
+  --text-display-big-lh:      56px;
+  --text-display-big-weight:  600;
+
+  --text-display-md-size:     36px;
+  --text-display-md-lh:       44px;
+  --text-display-md-weight:   700;
+
+  --text-display-sm-size:     32px;
+  --text-display-sm-lh:       40px;
+  --text-display-sm-weight:   600;
+
+  /* Heading */
+  --text-h1-size:   24px;
+  --text-h1-lh:     32px;
+  --text-h1-weight: 600;
+
+  --text-h2-size:   20px;
+  --text-h2-lh:     24px;
+  --text-h2-weight: 600;
+
+  --text-h3-size:   16px;
+  --text-h3-lh:     20px;
+  --text-h3-weight: 400;
+
+  --text-h4-size:   14px;
+  --text-h4-lh:     18px;
+  --text-h4-weight: 600;
+
+  /* Paragraph */
+  --text-p1-size:   16px;
+  --text-p1-lh:     24px;
+  --text-p1-weight: 400;
+
+  --text-p2-size:   14px;
+  --text-p2-lh:     18px;
+  --text-p2-weight: 400;
+
+  --text-p3-size:   12px;
+  --text-p3-lh:     16px;
+  --text-p3-weight: 400;
+
+  /* Label */
+  --text-label-lg-size:   14px;
+  --text-label-lg-weight: 400;
+
+  --text-label-md-size:   12px;
+  --text-label-md-weight: 600;
+
+  --text-label-sm-size:   10px;
+  --text-label-sm-weight: 400;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-poppins), Poppins, sans-serif;
+}
+
+html {
+  overflow-x: clip;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-poppins), Poppins, sans-serif;
+}

@@ -1,0 +1,11 @@
+{
+  "name": "arif-tirunba-web-monorepo-root",
+  "private": true,
+  "scripts": {
+    "dev": "npm run dev --prefix tirunba-web",
+    "dev:webpack": "npm run dev:webpack --prefix tirunba-web",
+    "build": "npm run build --prefix tirunba-web",
+    "start": "npm run start --prefix tirunba-web",
+    "lint": "npm run lint --prefix tirunba-web"
+  }
+}
