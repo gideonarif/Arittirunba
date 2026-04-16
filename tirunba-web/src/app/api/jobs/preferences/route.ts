@@ -67,6 +67,12 @@ export async function POST(request: Request) {
     currentJobTitle: typeof o.currentJobTitle === "string" ? o.currentJobTitle : "",
     targetJobTitlesRaw,
     minSalaryEtbRaw,
+    preferredJobTypes: Array.isArray(o.preferredJobTypes)
+      ? o.preferredJobTypes.filter((x): x is string => typeof x === "string")
+      : [],
+    preferredWorkModes: Array.isArray(o.preferredWorkModes)
+      ? o.preferredWorkModes.filter((x): x is "remote" | "onsite" | "hybrid" => x === "remote" || x === "onsite" || x === "hybrid")
+      : [],
   };
 
   const validated = validateJobPreferencesDraft(draft);

@@ -8,6 +8,8 @@ export type JobPreferences = {
   targetJobTitles: string[];
   /** Minimum acceptable monthly salary lower bound (ETB), inclusive */
   minSalaryEtb: number;
+  preferredJobTypes?: string[];
+  preferredWorkModes?: ("remote" | "onsite" | "hybrid")[];
   updatedAt: string;
   /**
    * Reserved for when auth stores a stable user id (same cookie key per account on server later).
@@ -56,6 +58,23 @@ export function jobMatchesAllPreferences(job: Job, prefs: JobPreferences): boole
   if (prefs.targetJobTitles.length === 0) return false;
   const titleOk = prefs.targetJobTitles.some((target) => jobTitleMatchesTarget(job.title, target));
   if (!titleOk) return false;
+  const jobType = String(job.type ?? "").toLowerCase();
+  if (prefs.preferredJobTypes && prefs.preferredJobTypes.length > 0) {
+    const typeMatch = prefs.preferredJobTypes.some((t) => jobType.includes(t.toLowerCase()));
+    if (!typeMatch) return false;
+  }
+  const location = String(job.location ?? "").toLowerCase();
+  const inferredMode: "remote" | "onsite" | "hybrid" =
+    location.includes("remote") && (location.includes("hybrid") || location.includes("onsite"))
+      ? "hybrid"
+      : location.includes("remote")
+        ? "remote"
+        : location.includes("hybrid")
+          ? "hybrid"
+          : "onsite";
+  if (prefs.preferredWorkModes && prefs.preferredWorkModes.length > 0 && !prefs.preferredWorkModes.includes(inferredMode)) {
+    return false;
+  }
   const jobMin = parseJobSalaryMin(job.salary);
   return jobMin >= prefs.minSalaryEtb;
 }
@@ -78,6 +97,8 @@ export function validateJobPreferencesDraft(input: {
   currentJobTitle: string;
   targetJobTitlesRaw: string;
   minSalaryEtbRaw: string;
+  preferredJobTypes?: string[];
+  preferredWorkModes?: ("remote" | "onsite" | "hybrid")[];
 }): { ok: true; preferences: Omit<JobPreferences, "updatedAt"> } | { ok: false; errors: JobPreferencesValidationError[] } {
   const errors: JobPreferencesValidationError[] = [];
 
@@ -123,6 +144,8 @@ export function validateJobPreferencesDraft(input: {
       currentJobTitle: cur,
       targetJobTitles: targets,
       minSalaryEtb: sal.value,
+      preferredJobTypes: (input.preferredJobTypes ?? []).filter(Boolean),
+      preferredWorkModes: (input.preferredWorkModes ?? []).filter(Boolean),
     },
   };
 }
@@ -135,9 +158,15 @@ export function parseStoredJobPreferences(raw: unknown): JobPreferences | null {
     ? o.targetJobTitles.filter((x): x is string => typeof x === "string").map((s) => s.trim()).filter(Boolean)
     : [];
   const minSalaryEtb = typeof o.minSalaryEtb === "number" && Number.isFinite(o.minSalaryEtb) ? Math.max(0, Math.floor(o.minSalaryEtb)) : 0;
+  const preferredJobTypes = Array.isArray(o.preferredJobTypes)
+    ? o.preferredJobTypes.filter((x): x is string => typeof x === "string")
+    : [];
+  const preferredWorkModes = Array.isArray(o.preferredWorkModes)
+    ? o.preferredWorkModes.filter((x): x is "remote" | "onsite" | "hybrid" => x === "remote" || x === "onsite" || x === "hybrid")
+    : [];
   const updatedAt = typeof o.updatedAt === "string" ? o.updatedAt : new Date().toISOString();
   const accountKey = typeof o.accountKey === "string" ? o.accountKey : undefined;
   if (targetJobTitles.length === 0) return null;
   if (minSalaryEtb > JOB_PREFERENCES_LIMITS.minSalaryEtbMax) return null;
-  return { currentJobTitle, targetJobTitles, minSalaryEtb, updatedAt, accountKey };
+  return { currentJobTitle, targetJobTitles, minSalaryEtb, preferredJobTypes, preferredWorkModes, updatedAt, accountKey };
 }

@@ -30,14 +30,20 @@ const BADGE_GRADIENT =
 export interface EventNearbyCardProps {
   event: Event;
   className?: string;
+  onSelect?: (event: Event) => void;
 }
 
-export function EventNearbyCard({ event, className = "" }: EventNearbyCardProps) {
+export function EventNearbyCard({ event, className = "", onSelect }: EventNearbyCardProps) {
   const href = `/events/${event.id}`;
 
   return (
     <Link
       href={href}
+      onClick={(e) => {
+        if (!onSelect) return;
+        e.preventDefault();
+        onSelect(event);
+      }}
       className={`group flex min-h-[178px] w-full overflow-hidden rounded-lg border border-[#f2f2f2] bg-white p-px text-left shadow-[0px_2px_8px_0px_rgba(88,92,95,0.06)] transition-shadow hover:shadow-[0px_8px_24px_-6px_rgba(88,92,95,0.12)] ${className}`}
     >
       <div

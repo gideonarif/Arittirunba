@@ -41,6 +41,14 @@ export interface AggregatedBlogPost {
   publishedAt: string;
 }
 
+export interface BlogCreatorProfile {
+  authorId: string;
+  authorName: string;
+  avatarSrc: string;
+  channels: string[];
+  jamiUsername: string;
+}
+
 export const BLOG_AGGREGATOR_POSTS: AggregatedBlogPost[] = [
   {
     id: "b1",
@@ -252,12 +260,51 @@ export function blogHeroSrc(post: AggregatedBlogPost): string {
   return `https://picsum.photos/seed/${encodeURIComponent(post.thumbnailSeed)}/960/420`;
 }
 
+export function blogCreatorAvatarSrc(authorId: string): string {
+  return `https://picsum.photos/seed/${encodeURIComponent(`creator-${authorId}`)}/160/160`;
+}
+
+function jamiUsernameFromAuthorId(authorId: string): string {
+  return authorId
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
 export function getBlogPostBySlug(slug: string): AggregatedBlogPost | undefined {
   return BLOG_AGGREGATOR_POSTS.find((p) => p.slug === slug);
 }
 
 export function getMoreFromAuthor(authorId: string, excludeSlug: string, limit = 4): AggregatedBlogPost[] {
   return BLOG_AGGREGATOR_POSTS.filter((p) => p.authorId === authorId && p.slug !== excludeSlug).slice(0, limit);
+}
+
+export function getPostsByAuthor(authorId: string): AggregatedBlogPost[] {
+  return BLOG_AGGREGATOR_POSTS
+    .filter((p) => p.authorId === authorId)
+    .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
+}
+
+export function getBlogCreators(): BlogCreatorProfile[] {
+  const byAuthor = new Map<string, AggregatedBlogPost[]>();
+  for (const post of BLOG_AGGREGATOR_POSTS) {
+    byAuthor.set(post.authorId, [...(byAuthor.get(post.authorId) ?? []), post]);
+  }
+  return [...byAuthor.entries()].map(([authorId, posts]) => {
+    const channels = [...new Set(posts.map((p) => blogPlatformLabel(p.platform)))];
+    const head = posts[0]!;
+    return {
+      authorId,
+      authorName: head.authorName,
+      avatarSrc: blogCreatorAvatarSrc(authorId),
+      channels,
+      jamiUsername: jamiUsernameFromAuthorId(authorId),
+    };
+  });
+}
+
+export function getBlogCreatorById(authorId: string): BlogCreatorProfile | undefined {
+  return getBlogCreators().find((c) => c.authorId === authorId);
 }
 
 export function getRelatedPosts(

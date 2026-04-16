@@ -42,9 +42,10 @@ const BADGE_GRADIENT = "bg-gradient-to-b from-[#34b734] to-[#52bde5]";
 export interface EventFeaturedCardProps {
   event: Event;
   className?: string;
+  onSelect?: (event: Event) => void;
 }
 
-export function EventFeaturedCard({ event, className = "" }: EventFeaturedCardProps) {
+export function EventFeaturedCard({ event, className = "", onSelect }: EventFeaturedCardProps) {
   const href = `/events/${event.id}`;
   const tiers = eventPriceTiers(event.price);
 
@@ -55,6 +56,11 @@ export function EventFeaturedCard({ event, className = "" }: EventFeaturedCardPr
   return (
     <Link
       href={href}
+      onClick={(e) => {
+        if (!onSelect) return;
+        e.preventDefault();
+        onSelect(event);
+      }}
       className={`group flex h-full w-full flex-col overflow-hidden rounded-lg border border-[#f2f2f2] bg-white text-left shadow-[0px_2px_8px_0px_rgba(88,92,95,0.06)] transition-shadow hover:shadow-[0px_8px_24px_-6px_rgba(88,92,95,0.12)] ${className}`}
     >
       <div className={`relative aspect-[1350/1080] w-full shrink-0 overflow-hidden ${event.imageColor}`}>

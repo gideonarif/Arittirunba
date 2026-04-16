@@ -1,8 +1,13 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { EVENTS } from "@/lib/mock-data";
-import { EventFeaturedCard, EventNearbyCard, EventRowListingCard } from "@/design-system/patterns";
+import {
+  EventDetailModal,
+  EventFeaturedCard,
+  EventNearbyCard,
+  EventRowListingCard,
+} from "@/design-system/patterns";
 import EventsHubToolbar, {
   type EventFormatPill,
   filterEventsForToolbar,
@@ -22,9 +27,15 @@ function pickEvents(pool: typeof EVENTS, offset: number, count: number) {
 }
 
 export default function EventsBrowse() {
+  const [mounted, setMounted] = useState(false);
   const [activeFormat, setActiveFormat] = useState<EventFormatPill>("Conferences");
   const [dateKey, setDateKey] = useState("any");
   const [priceKey, setPriceKey] = useState("all");
+  const [selectedEvent, setSelectedEvent] = useState<(typeof EVENTS)[number] | null>(null);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const filtered = useMemo(
     () => filterEventsForToolbar(EVENTS, activeFormat, dateKey, priceKey),
@@ -32,6 +43,12 @@ export default function EventsBrowse() {
   );
 
   const pool = filtered.length > 0 ? filtered : EVENTS;
+
+  function organizerUrl(event: (typeof EVENTS)[number] | null): string | null {
+    if (!event) return null;
+    const q = encodeURIComponent(`${event.organizer} event booking`);
+    return `https://www.google.com/search?q=${q}`;
+  }
 
   return (
     <>
@@ -80,7 +97,11 @@ export default function EventsBrowse() {
                     </h2>
                     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                       {eventsThisWeek.map((event, index) => (
-                        <EventFeaturedCard key={`${title}-${event.id}-${index}`} event={event} />
+                        <EventFeaturedCard
+                          key={`${title}-${event.id}-${index}`}
+                          event={event}
+                          onSelect={setSelectedEvent}
+                        />
                       ))}
                     </div>
                   </section>
@@ -98,7 +119,11 @@ export default function EventsBrowse() {
                     </h2>
                     <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
                       {eventsThree.map((event, index) => (
-                        <EventNearbyCard key={`${title}-${event.id}-${index}`} event={event} />
+                        <EventNearbyCard
+                          key={`${title}-${event.id}-${index}`}
+                          event={event}
+                          onSelect={setSelectedEvent}
+                        />
                       ))}
                     </div>
                   </section>
@@ -121,6 +146,7 @@ export default function EventsBrowse() {
                           event={event}
                           thumbWidth={130}
                           variant="topRated"
+                          onSelect={setSelectedEvent}
                         />
                       ))}
                     </div>
@@ -144,6 +170,7 @@ export default function EventsBrowse() {
                           event={event}
                           thumbWidth={130}
                           variant="upcoming"
+                          onSelect={setSelectedEvent}
                         />
                       ))}
                     </div>
@@ -157,6 +184,13 @@ export default function EventsBrowse() {
           </div>
         )}
       </div>
+      <EventDetailModal
+        mounted={mounted}
+        open={selectedEvent != null}
+        event={selectedEvent}
+        organizerUrl={organizerUrl(selectedEvent)}
+        onClose={() => setSelectedEvent(null)}
+      />
     </>
   );
 }

@@ -4,10 +4,12 @@ import {
   blogHeroSrc,
   blogPlatformLabel,
   formatBlogReadCount,
+  getBlogCreatorById,
   getBlogPostBySlug,
   getMoreFromAuthor,
   getRelatedPosts,
 } from "@/lib/blog-aggregator-data";
+import BlogCreatorStickyHeader from "../_components/BlogCreatorStickyHeader";
 import BlogAuthorMoreCard from "../_components/BlogAuthorMoreCard";
 import BlogPlatformBadge from "../_components/BlogPlatformBadge";
 import BlogRelatedCard from "../_components/BlogRelatedCard";
@@ -36,12 +38,14 @@ export default async function BlogReadingPage({ params }: { params: Promise<{ sl
     fromAuthor.map((p) => p.slug),
   );
   const bodyParagraphs = post.body.split(/\n\n+/).map((t) => t.trim()).filter(Boolean);
+  const creator = getBlogCreatorById(post.authorId);
 
   return (
     <div className="min-h-screen bg-[#f9f9f9]">
       <DetailBackNav href="/blogs" label="Blogs" />
 
       <div className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6 lg:px-12 xl:px-[100px] lg:py-12">
+        {creator ? <BlogCreatorStickyHeader creator={creator} sticky={false} /> : null}
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.65fr_1fr] lg:gap-10">
           <article className="min-w-0">
             <header className="mb-6 flex flex-col gap-4">

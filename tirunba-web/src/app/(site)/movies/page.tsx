@@ -4,7 +4,7 @@ import StreamingBrowseClient from "@/components/streaming/StreamingBrowseClient"
 export const metadata: Metadata = {
   title: "Movies — Tirunba",
   description:
-    "Discover films across Netflix, Apple TV+, Disney+, Arts TV, and more. Open titles on the streamer you subscribe to.",
+    "Discover films streaming exclusively on Arts Plus.",
 };
 
 export default function MoviesPage() {

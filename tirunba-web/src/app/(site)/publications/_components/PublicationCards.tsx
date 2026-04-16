@@ -403,11 +403,13 @@ export function PublicationBookShelfCard({ item, href = "#" }: { item: Publicati
 export function PublicationSectionHeader({
   title,
   subtitle,
-  seeMoreHref = "#",
+  seeMoreHref,
+  onSeeMore,
 }: {
   title: string;
   subtitle?: string;
   seeMoreHref?: string;
+  onSeeMore?: () => void;
 }) {
   return (
     <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
@@ -415,12 +417,22 @@ export function PublicationSectionHeader({
         <h2 className="text-xl font-semibold leading-6 text-[#012730]">{title}</h2>
         {subtitle ? <p className="mt-1 text-xs leading-[19.5px] text-[#5b7575]">{subtitle}</p> : null}
       </div>
-      <Link
-        href={seeMoreHref}
-        className="shrink-0 text-sm font-normal leading-[21px] text-[#012730] underline decoration-solid sm:pb-0.5"
-      >
-        See more
-      </Link>
+      {onSeeMore ? (
+        <button
+          type="button"
+          onClick={onSeeMore}
+          className="shrink-0 text-sm font-normal leading-[21px] text-[#012730] underline decoration-solid sm:pb-0.5"
+        >
+          See more
+        </button>
+      ) : seeMoreHref ? (
+        <Link
+          href={seeMoreHref}
+          className="shrink-0 text-sm font-normal leading-[21px] text-[#012730] underline decoration-solid sm:pb-0.5"
+        >
+          See more
+        </Link>
+      ) : null}
     </div>
   );
 }

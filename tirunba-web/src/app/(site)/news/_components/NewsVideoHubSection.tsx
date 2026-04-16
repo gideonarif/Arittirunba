@@ -196,12 +196,6 @@ export default function NewsVideoHubSection({
             <span className="text-[12px] font-semibold uppercase tracking-widest text-[#50ac40]">Don&apos;t miss</span>
             <h3 className="text-[22px] font-semibold leading-[28px] text-[#012730]">In case you missed</h3>
           </div>
-          <Link
-            href="/news?tab=Articles"
-            className="text-[14px] font-semibold text-[#5b7575] hover:text-[#50ac40] transition-colors"
-          >
-            Browse articles →
-          </Link>
         </div>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {missed.map((a) => (

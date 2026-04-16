@@ -71,13 +71,13 @@ export default function Footer() {
       <div className="w-full bg-[#f9f9f9] px-4 pb-8 pt-10 sm:px-6 xl:px-[100px]">
         <div className="mx-auto flex max-w-[1400px] flex-col gap-4">
           <Link href="/" className="flex w-fit items-center gap-2 shrink-0" aria-label="Tirunba home">
-            <span className="relative size-[56px] shrink-0 overflow-hidden sm:h-[72px] sm:w-[90px] sm:max-w-[249px]">
+            <span className="relative size-[56px] shrink-0 overflow-hidden sm:size-[64px]">
               <Image
                 src="/assets/tirunba-nav-mark.png"
                 alt=""
-                width={249}
-                height={90}
-                className="h-full w-auto max-w-[249px] object-contain object-left"
+                width={64}
+                height={64}
+                className="h-full w-full object-contain object-center"
               />
             </span>
             <span className="text-[28px] font-semibold leading-8 text-[#012730] sm:text-[32px] sm:leading-9">

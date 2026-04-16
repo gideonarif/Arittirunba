@@ -5,7 +5,8 @@ import { useCallback, useEffect, useMemo, useState, type Dispatch, type SetState
 import type { AggregatedBlogPost, BlogAggregatorPlatform } from "@/lib/blog-aggregator-data";
 import { BLOG_AGGREGATOR_POSTS, blogPlatformLabel } from "@/lib/blog-aggregator-data";
 import Checkbox from "@/design-system/checkboxes";
-import { FilterAccordion } from "@/design-system/patterns";
+import Dropdown, { type DropdownOption } from "@/design-system/dropdowns";
+import { FilterAccordion, FilterToolbarSection } from "@/design-system/patterns";
 import { ShopHeroSearch } from "@/design-system/search";
 import {
   applyBlogListFilters,
@@ -14,18 +15,17 @@ import {
   BLOG_ENGAGEMENT_OPTIONS,
   BLOG_FORMAT_OPTIONS,
   BLOG_LANGUAGE_OPTIONS,
-  buildBlogSourceOptions,
   collectBlogCategories,
   collectBlogTags,
   defaultBlogListFilterState,
   type BlogListFilterState,
-  type BlogSourceOption,
 } from "@/lib/blog-filter-utils";
 import BlogListingCard from "./BlogListingCard";
 import { loadBlogLibraryIdSet, persistBlogLibraryIds } from "@/lib/blog-library-storage";
 
 const HERO_GRADIENT =
   "linear-gradient(162.08deg, rgb(56, 134, 56) 8.49%, rgb(47, 131, 128) 54.15%, rgb(63, 168, 190) 91.51%)";
+const TOOLBAR_DROPDOWN_STROKE = "border-[#f2f2f2]";
 
 function matchesBlogSearch(post: AggregatedBlogPost, raw: string): boolean {
   const q = raw.trim().toLowerCase();
@@ -109,15 +109,6 @@ function buildChips(
       onRemove: () => setSearchQuery(""),
     });
   }
-  const sourceOpts = buildBlogSourceOptions(BLOG_AGGREGATOR_POSTS);
-  for (const key of state.sources) {
-    const opt = sourceOpts.find((o) => o.key === key);
-    chips.push({
-      key: `src-${key}`,
-      label: opt ? `${opt.label} · ${opt.kind}` : key,
-      onRemove: () => setState((prev) => ({ ...prev, sources: prev.sources.filter((k) => k !== key) })),
-    });
-  }
   for (const p of state.platforms) {
     chips.push({
       key: `plat-${p}`,
@@ -195,92 +186,43 @@ function buildChips(
 function FiltersPanel({
   state,
   onChange,
-  sourceOptions,
   categories,
   tags,
 }: {
   state: BlogListFilterState;
   onChange: (next: BlogListFilterState) => void;
-  sourceOptions: BlogSourceOption[];
   categories: string[];
   tags: string[];
 }) {
-  const platforms: BlogAggregatorPlatform[] = ["medium", "telegram", "x", "threads", "substack"];
+  const channels: { id: BlogAggregatorPlatform; label: string }[] = [
+    { id: "telegram", label: "Telegram" },
+    { id: "x", label: "X (Twitter)" },
+    { id: "medium", label: "Medium" },
+  ];
 
   return (
     <div className="flex flex-col gap-4" data-name="BlogFiltersPanel">
-      <FilterAccordion title="Source" defaultOpen compact>
-        <p className="mb-2 text-[12px] leading-relaxed text-[#5b7575]">Writers, publications, and channels — match <strong>any</strong> selection.</p>
-        <div className="max-h-48 overflow-y-auto pr-1">
-          {sourceOptions.map((opt) =>
+      <details className="rounded-[12px] border border-[#e7e7e7] bg-white p-3">
+        <summary className="cursor-pointer list-none text-[13px] font-semibold text-[#012730]">
+          Channels
+        </summary>
+        <div className="mt-2 flex flex-col gap-0.5">
+          {channels.map((channel) =>
             filterRow(
-              `blog-src-${opt.key}`,
-              state.sources.includes(opt.key),
-              (v) =>
-                onChange({
-                  ...state,
-                  sources: v
-                    ? [...new Set([...state.sources, opt.key])]
-                    : state.sources.filter((k) => k !== opt.key),
-                }),
-              opt.label,
-              opt.kind,
-            ),
-          )}
-        </div>
-        <p className="mt-3 text-[11px] font-semibold uppercase tracking-wide text-[#5b7575]">Channel</p>
-        <div className="mt-1 flex flex-col gap-0.5">
-          {platforms.map((p) =>
-            filterRow(
-              `blog-plat-${p}`,
-              state.platforms.includes(p),
+              `blog-channel-${channel.id}`,
+              state.platforms.includes(channel.id),
               (v) =>
                 onChange({
                   ...state,
                   platforms: v
-                    ? [...new Set([...state.platforms, p])]
-                    : state.platforms.filter((x) => x !== p),
+                    ? [...new Set([...state.platforms, channel.id])]
+                    : state.platforms.filter((p) => p !== channel.id),
                 }),
-              blogPlatformLabel(p),
+              channel.label,
             ),
           )}
         </div>
-      </FilterAccordion>
-
-      <FilterAccordion title="Published" defaultOpen compact>
-        <div className="flex flex-wrap gap-2 pt-1">
-          {BLOG_DATE_PRESET_OPTIONS.map(({ value, label }) => (
-            <PresetButton
-              key={value}
-              active={state.datePreset === value}
-              label={label}
-              onClick={() => onChange({ ...state, datePreset: value })}
-            />
-          ))}
-        </div>
-        {state.datePreset === "custom" && (
-          <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
-            <label className="flex flex-col gap-1">
-              <span className="text-[11px] font-semibold uppercase tracking-wide text-[#5b7575]">From</span>
-              <input
-                type="date"
-                value={state.customDateFrom}
-                onChange={(e) => onChange({ ...state, customDateFrom: e.target.value })}
-                className="h-10 rounded-[8px] border border-[#e7e7e7] bg-white px-3 text-[13px] text-[#012730] outline-none focus:border-[#50ac40]"
-              />
-            </label>
-            <label className="flex flex-col gap-1">
-              <span className="text-[11px] font-semibold uppercase tracking-wide text-[#5b7575]">To</span>
-              <input
-                type="date"
-                value={state.customDateTo}
-                onChange={(e) => onChange({ ...state, customDateTo: e.target.value })}
-                className="h-10 rounded-[8px] border border-[#e7e7e7] bg-white px-3 text-[13px] text-[#012730] outline-none focus:border-[#50ac40]"
-              />
-            </label>
-          </div>
-        )}
-      </FilterAccordion>
+      </details>
 
       <FilterAccordion title="Topic" defaultOpen compact>
         <div className="flex flex-col gap-0.5 pt-1">
@@ -386,6 +328,7 @@ export default function BlogsListingClient() {
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [keyword, setKeyword] = useState("");
   const [libraryIds, setLibraryIds] = useState<Set<string>>(new Set());
+  const [quickFilter, setQuickFilter] = useState<"all" | "today" | "podcasts" | "case-studies" | "ebooks">("all");
 
   useEffect(() => {
     setLibraryIds(loadBlogLibraryIdSet());
@@ -406,13 +349,55 @@ export default function BlogsListingClient() {
     [],
   );
 
-  const sourceOptions = useMemo(() => buildBlogSourceOptions(BLOG_AGGREGATOR_POSTS), []);
   const categories = useMemo(() => collectBlogCategories(BLOG_AGGREGATOR_POSTS), []);
   const tags = useMemo(() => collectBlogTags(BLOG_AGGREGATOR_POSTS), []);
 
   const filtered = useMemo(() => applyBlogListFilters(baseSorted, state), [baseSorted, state]);
 
-  const displayed = useMemo(() => filtered.filter((p) => matchesBlogSearch(p, keyword)), [filtered, keyword]);
+  const quickFiltered = useMemo(() => {
+    if (quickFilter === "all") return filtered;
+    const today = new Date().toISOString().slice(0, 10);
+    return filtered.filter((post) => {
+      if (quickFilter === "today") {
+        return post.publishedAt.slice(0, 10) === today;
+      }
+      if (quickFilter === "podcasts") {
+        const hay = `${post.category} ${post.contentFormat} ${post.tags.join(" ")}`.toLowerCase();
+        return hay.includes("podcast") || hay.includes("audio");
+      }
+      if (quickFilter === "case-studies") {
+        const hay = `${post.category} ${post.contentFormat} ${post.tags.join(" ")}`.toLowerCase();
+        return hay.includes("case study") || hay.includes("case-study");
+      }
+      const hay = `${post.category} ${post.contentFormat} ${post.tags.join(" ")}`.toLowerCase();
+      return hay.includes("ebook") || hay.includes("e-book");
+    });
+  }, [filtered, quickFilter]);
+
+  const displayed = useMemo(() => quickFiltered.filter((p) => matchesBlogSearch(p, keyword)), [quickFiltered, keyword]);
+  const creatorCards = useMemo(() => {
+    const map = new Map<
+      string,
+      { authorId: string; authorName: string; platforms: BlogAggregatorPlatform[]; publicationName: string; count: number }
+    >();
+    for (const post of displayed) {
+      if (!map.has(post.authorId)) {
+        map.set(post.authorId, {
+          authorId: post.authorId,
+          authorName: post.authorName,
+          platforms: [post.platform],
+          publicationName: post.publicationName,
+          count: 0,
+        });
+      }
+      const existing = map.get(post.authorId)!;
+      if (!existing.platforms.includes(post.platform)) {
+        existing.platforms.push(post.platform);
+      }
+      map.get(post.authorId)!.count += 1;
+    }
+    return [...map.values()].sort((a, b) => b.count - a.count);
+  }, [displayed]);
 
   const titleSuggestions = useMemo(() => BLOG_AGGREGATOR_POSTS.map((p) => p.title), []);
 
@@ -421,9 +406,74 @@ export default function BlogsListingClient() {
     [state, keyword],
   );
 
+  const quickTabs = [
+    { id: "all", label: "All" },
+    { id: "today", label: "Today" },
+    { id: "podcasts", label: "Podcasts" },
+    { id: "case-studies", label: "Case studies" },
+    { id: "ebooks", label: "E-books" },
+  ] as const;
+
+  const selectedSource = useMemo(() => {
+    if (state.platforms.length !== 1) return "all-events";
+    return state.platforms[0];
+  }, [state.platforms]);
+  const dateDropdownOptions: DropdownOption[] = useMemo(
+    () => [
+      { value: "all", label: "Any time" },
+      { value: "custom", label: "Past 24 hours" },
+      { value: "last_week", label: "This week" },
+      { value: "last_month", label: "This month" },
+      { value: "last_year", label: "This year" },
+    ],
+    [],
+  );
+  const sourceDropdownOptions: DropdownOption[] = useMemo(
+    () => [
+      { value: "all-events", label: "All events" },
+      { value: "telegram", label: "Telegram" },
+      { value: "x", label: "X" },
+      { value: "medium", label: "Medium" },
+    ],
+    [],
+  );
+
   function clearAll() {
     setState(defaultBlogListFilterState());
     setKeyword("");
+  }
+
+  function setDateRange(value: string) {
+    if (value === "all") {
+      setState((prev) => ({ ...prev, datePreset: "all", customDateFrom: "", customDateTo: "" }));
+      return;
+    }
+    if (value === "last_week") {
+      setState((prev) => ({ ...prev, datePreset: "last_week", customDateFrom: "", customDateTo: "" }));
+      return;
+    }
+    if (value === "last_month") {
+      setState((prev) => ({ ...prev, datePreset: "last_month", customDateFrom: "", customDateTo: "" }));
+      return;
+    }
+    if (value === "last_year") {
+      setState((prev) => ({ ...prev, datePreset: "last_year", customDateFrom: "", customDateTo: "" }));
+      return;
+    }
+    const now = new Date();
+    const from = new Date(now);
+    from.setDate(now.getDate() - 1);
+    const fromIso = from.toISOString().slice(0, 10);
+    const toIso = now.toISOString().slice(0, 10);
+    setState((prev) => ({ ...prev, datePreset: "custom", customDateFrom: fromIso, customDateTo: toIso }));
+  }
+
+  function setSource(value: string) {
+    if (value === "all-events") {
+      setState((prev) => ({ ...prev, platforms: [] }));
+      return;
+    }
+    setState((prev) => ({ ...prev, platforms: [value as BlogAggregatorPlatform] }));
   }
 
   return (
@@ -464,72 +514,60 @@ export default function BlogsListingClient() {
             </div>
           </div>
         </div>
+        <FilterToolbarSection className="mt-4 rounded-[14px] border border-[#f2f2f2] !px-3 !py-3 sm:!px-4" aria-label="Filter blogs">
+          <div className="mx-auto flex max-w-[1320px] flex-col gap-4 lg:flex-row lg:flex-wrap lg:items-center lg:gap-4">
+            <div className="flex min-w-0 flex-wrap items-center gap-2">
+              {quickTabs.map((tab) => {
+                const active = quickFilter === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setQuickFilter(tab.id)}
+                    className={`inline-flex h-[37px] shrink-0 items-center justify-center rounded-full px-5 text-[13px] font-medium leading-[19.5px] transition-colors ${
+                      active
+                        ? "bg-[#50ac40] text-white"
+                        : "border border-solid border-[#e7e7e7] bg-[#f9f9f9] text-[#5b7575] hover:border-[#50ac40] hover:text-[#50ac40]"
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+            <div className="flex min-w-0 flex-1 justify-start lg:justify-end">
+              <div className="flex w-full max-w-full flex-row flex-wrap items-start justify-start gap-3 pb-0.5 pt-1 lg:w-auto lg:max-w-none lg:flex-nowrap lg:justify-end">
+                <div className="w-[min(100%,220px)] min-w-[168px] shrink-0">
+                  <Dropdown
+                    variant="single"
+                    label="Date range"
+                    placeholder="Any time"
+                    options={dateDropdownOptions}
+                    value={state.datePreset}
+                    onChange={setDateRange}
+                    closedBorderClassName={TOOLBAR_DROPDOWN_STROKE}
+                    className="w-full max-w-none min-w-0"
+                  />
+                </div>
+                <div className="w-[min(100%,220px)] min-w-[168px] shrink-0">
+                  <Dropdown
+                    variant="single"
+                    label="Source"
+                    placeholder="All events"
+                    options={sourceDropdownOptions}
+                    value={selectedSource}
+                    onChange={setSource}
+                    closedBorderClassName={TOOLBAR_DROPDOWN_STROKE}
+                    className="w-full max-w-none min-w-0"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </FilterToolbarSection>
       </section>
 
-      {/* Sticky: active filters + counts (search lives only in hero) */}
-      <section
-        className="sticky top-[var(--site-service-sticky-stack-height)] z-20 border-b border-[var(--color-stroke)] bg-[var(--color-bg-2)]/95 px-4 py-2 backdrop-blur-sm sm:px-6 lg:px-12 xl:px-[100px]"
-        aria-label="Active blog filters"
-      >
-        <div className="mx-auto flex max-w-[1320px] flex-wrap items-center gap-x-4 gap-y-2">
-          <p className="min-w-0 max-w-full text-[12px] text-[var(--color-text-sub)] lg:max-w-[55%]">
-            <span className="font-medium text-[var(--color-text-bold)]">Tip:</span> use the search in the banner above — this bar shows your active filters only.
-          </p>
-
-          <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
-            <span className="shrink-0 text-[12px] font-semibold text-[var(--color-text-bold)]">Active filters</span>
-            {chips.length === 0 ? (
-              <span className="min-w-0 text-[12px] text-[var(--color-text-sub)]">None — showing all {baseSorted.length} posts</span>
-            ) : (
-              chips.map((c) => (
-                <button
-                  key={c.key}
-                  type="button"
-                  onClick={c.onRemove}
-                  aria-label={`Remove filter: ${c.label}`}
-                  className="group inline-flex max-w-full items-center gap-1 rounded-full border border-[#50ac40]/40 bg-white py-1 pl-2.5 pr-1 text-left text-[11px] font-medium text-[#012730] shadow-sm hover:bg-[#50ac40]/8"
-                >
-                  <span className="truncate">{c.label}</span>
-                  <span className="flex size-5 shrink-0 items-center justify-center rounded-full text-[#5b7575] group-hover:bg-[#f2f2f2] group-hover:text-[#012730]" aria-hidden>
-                    ×
-                  </span>
-                </button>
-              ))
-            )}
-          </div>
-
-          <p className="shrink-0 text-[12px] text-[var(--color-text-sub)]">
-            <span className="font-semibold text-[var(--color-text-bold)]">{displayed.length}</span> of {baseSorted.length} posts
-            {keyword.trim() ? (
-              <span className="text-[#5b7575]">
-                {" "}
-                (after search & filters)
-              </span>
-            ) : null}
-          </p>
-
-          <div className="ml-auto flex shrink-0 items-center gap-2">
-            <button
-              type="button"
-              onClick={clearAll}
-              disabled={chips.length === 0 && !keyword.trim()}
-              className="whitespace-nowrap text-[13px] font-semibold text-[var(--color-primary)] hover:underline disabled:cursor-not-allowed disabled:opacity-40 disabled:no-underline"
-            >
-              Clear all
-            </button>
-            <button
-              type="button"
-              className="whitespace-nowrap rounded-full border border-[var(--color-stroke)] bg-[var(--background)] px-3 py-1.5 text-[12px] font-semibold text-[var(--color-text-bold)] lg:hidden"
-              onClick={() => setMobileFiltersOpen((o) => !o)}
-              aria-expanded={mobileFiltersOpen}
-            >
-              {mobileFiltersOpen ? "Hide" : "Edit"} filters
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <div className="mx-auto flex min-w-0 max-w-[1320px] flex-col gap-6 bg-[var(--color-bg-2)] px-4 py-8 sm:px-6 lg:flex-row lg:items-start lg:gap-8 lg:px-12 xl:px-[100px]">
+      <div className="mx-auto flex min-w-0 max-w-[1320px] flex-col gap-5 bg-[var(--color-bg-2)] px-4 py-6 sm:gap-6 sm:px-6 sm:py-8 lg:flex-row lg:items-start lg:gap-8 lg:px-12 xl:px-[100px]">
         {/* Left: filter rail — sticky below global chrome (matches shop/jobs pattern) */}
         <div
           className={`order-1 max-lg:basis-auto shrink-0 grow-0 basis-[220px] lg:order-1 lg:block lg:basis-[240px] ${
@@ -537,13 +575,12 @@ export default function BlogsListingClient() {
           } lg:!block lg:w-[240px] lg:min-w-[240px] lg:max-w-[240px]`}
         >
           <div
-            className="mx-auto w-full max-w-full min-w-0 lg:mx-0 lg:max-w-[240px] lg:sticky lg:top-[calc(var(--site-service-sticky-stack-height)+var(--blogs-active-filters-bar-height)+12px)] lg:z-[5] lg:max-h-[calc(100dvh-var(--site-service-sticky-stack-height)-var(--blogs-active-filters-bar-height)-28px)] lg:self-start lg:overflow-y-auto lg:overscroll-contain lg:pr-1"
+            className="mx-auto w-full max-w-full min-w-0 lg:mx-0 lg:max-w-[240px] lg:sticky lg:top-[calc(var(--site-service-sticky-stack-height)+12px)] lg:z-[5]"
             aria-label="Blog filters"
           >
             <FiltersPanel
               state={state}
               onChange={setState}
-              sourceOptions={sourceOptions}
               categories={categories}
               tags={tags}
             />
@@ -554,8 +591,44 @@ export default function BlogsListingClient() {
         <div
           className={`min-w-0 flex-1 basis-0 lg:order-2 lg:min-w-0 ${mobileFiltersOpen ? "order-2" : "order-1"}`}
         >
+          <div className="mb-4 flex flex-wrap items-center gap-2">
+            {chips.length === 0 ? (
+              <p className="text-[12px] text-[#5b7575]">
+                Showing all <span className="font-semibold text-[#012730]">{baseSorted.length}</span> posts
+              </p>
+            ) : (
+              chips.map((c) => (
+                <button
+                  key={c.key}
+                  type="button"
+                  onClick={c.onRemove}
+                  className="inline-flex items-center gap-1 rounded-full border border-[#50ac40]/40 bg-white px-2.5 py-1 text-[11px] font-medium text-[#012730]"
+                  aria-label={`Remove filter: ${c.label}`}
+                >
+                  <span>{c.label}</span>
+                  <span aria-hidden>×</span>
+                </button>
+              ))
+            )}
+            <button
+              type="button"
+              onClick={clearAll}
+              disabled={chips.length === 0 && !keyword.trim()}
+              className="ml-auto text-[12px] font-semibold text-[#388638] disabled:opacity-40"
+            >
+              Clear all
+            </button>
+            <button
+              type="button"
+              className="rounded-full border border-[var(--color-stroke)] bg-[var(--background)] px-3 py-1.5 text-[12px] font-semibold text-[var(--color-text-bold)] lg:hidden"
+              onClick={() => setMobileFiltersOpen((o) => !o)}
+              aria-expanded={mobileFiltersOpen}
+            >
+              {mobileFiltersOpen ? "Hide" : "Edit"} filters
+            </button>
+          </div>
           <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
-            <h2 className="text-[17px] font-semibold text-[var(--color-text-bold)] sm:text-[18px]">Articles</h2>
+            <h2 className="text-[17px] font-semibold text-[var(--color-text-bold)] sm:text-[18px]">Featured creators</h2>
           </div>
 
           {filtered.length === 0 ? (
@@ -575,17 +648,35 @@ export default function BlogsListingClient() {
               .
             </p>
           ) : (
-            <ul className="flex flex-col gap-3" role="list">
-              {displayed.map((post: AggregatedBlogPost) => (
-                <li key={post.id} className="min-w-0">
-                  <BlogListingCard
-                    post={post}
-                    inLibrary={libraryIds.has(post.id)}
-                    onToggleLibrary={handleToggleLibrary}
-                  />
-                </li>
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+              {creatorCards.map((provider) => (
+                <button
+                  key={provider.authorId}
+                  type="button"
+                  onClick={() => router.push(`/blogs/creator/${provider.authorId}`)}
+                  className="rounded-[16px] border border-[var(--color-stroke)] bg-white p-3 text-left transition-colors hover:border-[#50ac40] sm:p-4"
+                  aria-label={`Open ${provider.authorName} creator profile`}
+                >
+                  <div className="flex items-start gap-3">
+                    <div className="relative size-12 shrink-0 overflow-hidden rounded-full border border-[#e7e7e7]">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={`https://picsum.photos/seed/${encodeURIComponent(`creator-${provider.authorId}`)}/96/96`}
+                        alt={provider.authorName}
+                        className="size-full object-cover"
+                      />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-[15px] font-semibold text-[var(--color-text-bold)]">{provider.authorName}</p>
+                      <p className="text-[13px] text-[var(--color-text-sub)]">
+                        {provider.platforms.map((p) => blogPlatformLabel(p)).join(" · ")}
+                      </p>
+                      <p className="mt-2 text-[12px] text-[var(--color-text-sub)]">{provider.count} posts match current filters</p>
+                    </div>
+                  </div>
+                </button>
               ))}
-            </ul>
+            </div>
           )}
         </div>
       </div>

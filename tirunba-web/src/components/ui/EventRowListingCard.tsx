@@ -75,6 +75,7 @@ export type EventRowListingCardProps = {
   /** Visual accent: community favourites vs. what’s next */
   variant?: EventRowListingVariant;
   className?: string;
+  onSelect?: (event: Event) => void;
 };
 
 export function EventRowListingCard({
@@ -82,6 +83,7 @@ export function EventRowListingCard({
   thumbWidth = 130,
   variant = "topRated",
   className = "",
+  onSelect,
 }: EventRowListingCardProps) {
   const href = `/events/${event.id}`;
   const w = thumbWidth === 130 ? "w-[130px]" : "w-[110px]";
@@ -93,6 +95,11 @@ export function EventRowListingCard({
   return (
     <Link
       href={href}
+      onClick={(e) => {
+        if (!onSelect) return;
+        e.preventDefault();
+        onSelect(event);
+      }}
       className={`group relative flex min-h-[146px] w-full overflow-hidden rounded-2xl border-t-[3px] bg-white text-left transition-[box-shadow,border-color] duration-200 ${v.border} ${v.shadow} ${v.ring} ${className}`}
     >
       <div

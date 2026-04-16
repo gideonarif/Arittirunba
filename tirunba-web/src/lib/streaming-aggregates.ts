@@ -77,8 +77,8 @@ export const STREAMER_CATALOG: StreamerMeta[] = [
   },
   {
     id: "arts-tv",
-    label: "Arts TV",
-    shortLabel: "Arts",
+    label: "Arts Plus",
+    shortLabel: "Arts+",
     pillClass: "bg-gradient-to-r from-[#5b21b6] to-[#7c3aed] text-white",
   },
   {
@@ -105,7 +105,7 @@ export const STREAMER_DROPDOWN_OPTIONS: DropdownOption[] = STREAMER_CATALOG.map(
   label: s.label,
 }));
 
-const MOVIE_STREAMER_IDS: StreamerId[] = ["netflix", "apple-tv", "disney", "prime", "arts-tv", "hbo"];
+const MOVIE_STREAMER_IDS: StreamerId[] = ["arts-tv"];
 const MUSIC_STREAMER_IDS: StreamerId[] = ["spotify", "apple-music", "youtube-music", "arts-tv", "awtar"];
 
 export const MOVIE_STREAMER_DROPDOWN_OPTIONS: DropdownOption[] = MOVIE_STREAMER_IDS.map((id) => {
@@ -309,11 +309,11 @@ export const AGGREGATED_MOVIES: AggregatedMovie[] = [
     title: "Midnight in Addis",
     posterSrc:
       "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=800&q=80",
-    streamerId: "netflix",
+    streamerId: "arts-tv",
     releaseDate: "2026-03-28",
     synopsis:
       "A jazz pianist returns to Addis Ababa and confronts the choices that split her family — a lyrical drama about home, sound, and second chances.",
-    deepLink: "https://www.netflix.com",
+    deepLink: "https://artsplus.et/watch/m1",
     discoveryTags: [TAG.movie.trending, TAG.movie.thisWeek],
     category: "drama",
     languages: ["amharic", "english"],
@@ -326,11 +326,11 @@ export const AGGREGATED_MOVIES: AggregatedMovie[] = [
     title: "The Highlands Run",
     posterSrc:
       "https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=800&q=80",
-    streamerId: "apple-tv",
+    streamerId: "arts-tv",
     releaseDate: "2026-04-02",
     synopsis:
       "Two runners chase an impossible record across the Simien foothills. Shot on location with an intimate, documentary-style lens.",
-    deepLink: "https://tv.apple.com",
+    deepLink: "https://artsplus.et/watch/m2",
     discoveryTags: [TAG.movie.thisWeek],
     category: "documentary",
     languages: ["english"],
@@ -343,11 +343,11 @@ export const AGGREGATED_MOVIES: AggregatedMovie[] = [
     title: "Blue Nile Sonata",
     posterSrc:
       "https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=80",
-    streamerId: "disney",
+    streamerId: "arts-tv",
     releaseDate: "2025-11-10",
     synopsis:
       "Animated musical woven from Ethiopian folk tales — a young cellist dreams the river to life.",
-    deepLink: "https://www.disneyplus.com",
+    deepLink: "https://artsplus.et/watch/m3",
     discoveryTags: [TAG.movie.award, TAG.movie.trending],
     category: "animation",
     languages: ["english", "amharic"],
@@ -360,11 +360,11 @@ export const AGGREGATED_MOVIES: AggregatedMovie[] = [
     title: "Cargo 14",
     posterSrc:
       "https://images.unsplash.com/photo-1596727147705-61a532a659bd?auto=format&fit=crop&w=800&q=80",
-    streamerId: "prime",
+    streamerId: "arts-tv",
     releaseDate: "2026-03-30",
     synopsis:
       "Sci-fi thriller: a stranded crew debates a signal from the Ogaden basin. Tight, claustrophobic, morally grey.",
-    deepLink: "https://www.primevideo.com",
+    deepLink: "https://artsplus.et/watch/m4",
     discoveryTags: [TAG.movie.trending],
     category: "sci-fi",
     languages: ["english"],
@@ -381,7 +381,7 @@ export const AGGREGATED_MOVIES: AggregatedMovie[] = [
     releaseDate: "2026-05-20",
     synopsis:
       "Premiere Ethiopian historical epic — rock churches, candlelit processions, and a forbidden love story (releases wide on Arts TV).",
-    deepLink: "https://example.com/arts-tv",
+    deepLink: "https://artsplus.et/watch/m5",
     discoveryTags: [TAG.movie.coming],
     category: "historical",
     languages: ["amharic", "english"],
@@ -394,11 +394,11 @@ export const AGGREGATED_MOVIES: AggregatedMovie[] = [
     title: "Mercato Hours",
     posterSrc:
       "https://images.unsplash.com/photo-1504607934252-971b0b3e6933?auto=format&fit=crop&w=800&q=80",
-    streamerId: "netflix",
+    streamerId: "arts-tv",
     releaseDate: "2026-02-01",
     synopsis:
       "Ensemble slice-of-life through one day at Addis Mercato — vendors, musicians, and a lost wedding ring.",
-    deepLink: "https://www.netflix.com",
+    deepLink: "https://artsplus.et/watch/m6",
     discoveryTags: [TAG.movie.award],
     category: "comedy",
     languages: ["amharic"],
@@ -411,11 +411,11 @@ export const AGGREGATED_MOVIES: AggregatedMovie[] = [
     title: "Ashlands",
     posterSrc:
       "https://images.unsplash.com/photo-1509347528160-022a6e8ae7a7?auto=format&fit=crop&w=800&q=80",
-    streamerId: "hbo",
+    streamerId: "arts-tv",
     releaseDate: "2026-06-01",
     synopsis:
       "Limited series pilot cut as a feature: investigators trace ash storms to an abandoned research station.",
-    deepLink: "https://www.max.com",
+    deepLink: "https://artsplus.et/watch/m7",
     discoveryTags: [TAG.movie.coming, TAG.movie.trending],
     category: "thriller",
     languages: ["english"],
@@ -428,11 +428,11 @@ export const AGGREGATED_MOVIES: AggregatedMovie[] = [
     title: "Tej After Dark",
     posterSrc:
       "https://images.unsplash.com/photo-1518709268805-4e9042af2176?auto=format&fit=crop&w=800&q=80",
-    streamerId: "apple-tv",
+    streamerId: "arts-tv",
     releaseDate: "2026-03-25",
     synopsis:
       "Romantic comedy set in a family tej bet — mistaken identities, live bands, and honey wine.",
-    deepLink: "https://tv.apple.com",
+    deepLink: "https://artsplus.et/watch/m8",
     discoveryTags: [TAG.movie.thisWeek, TAG.movie.trending],
     category: "comedy",
     languages: ["amharic", "english"],
@@ -445,11 +445,11 @@ export const AGGREGATED_MOVIES: AggregatedMovie[] = [
     title: "Red Earth Rising",
     posterSrc:
       "https://images.unsplash.com/photo-1440404653321-ab686d669b08?auto=format&fit=crop&w=800&q=80",
-    streamerId: "disney",
+    streamerId: "arts-tv",
     releaseDate: "2026-04-15",
     synopsis:
       "Young geologist discovers anomalous readings near the Rift — family adventure with a climate-positive message.",
-    deepLink: "https://www.disneyplus.com",
+    deepLink: "https://artsplus.et/watch/m9",
     discoveryTags: [TAG.movie.coming],
     category: "family",
     languages: ["english", "oromigna"],
@@ -466,7 +466,7 @@ export const AGGREGATED_MOVIES: AggregatedMovie[] = [
     releaseDate: "2026-03-22",
     synopsis:
       "A late-night radio host fields cryptic callers during a citywide blackout. Neo-noir in Amharic and English.",
-    deepLink: "https://example.com/arts-tv",
+    deepLink: "https://artsplus.et/watch/m10",
     discoveryTags: [TAG.movie.thisWeek],
     category: "thriller",
     languages: ["amharic", "english"],

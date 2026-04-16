@@ -15,7 +15,8 @@ import { JobPreferencesModal } from "./_components/JobPreferencesModal";
 import { JobListingRow } from "./_components/JobListingRow";
 
 const CATEGORIES = ["All", "Technology", "Product", "Finance", "Marketing", "Agriculture", "Design"] as const;
-const JOB_TYPES = ["Full-time", "Part-time", "Government", "Contract", "Remote"] as const;
+const JOB_TYPES = ["Full-time", "Part-time", "Government", "Contract", "Remote", "Onsite", "Hybrid"] as const;
+const WORK_MODES = ["Remote", "Onsite", "Hybrid"] as const;
 
 const SORT_OPTIONS = [
   { value: "recent", label: "Most Recent" },
@@ -48,6 +49,9 @@ export default function JobsPage() {
   );
   const [jobTypes, setJobTypes] = useState<Record<string, boolean>>(() =>
     Object.fromEntries(JOB_TYPES.map((t) => [t, false])),
+  );
+  const [workModes, setWorkModes] = useState<Record<string, boolean>>(() =>
+    Object.fromEntries(WORK_MODES.map((w) => [w, false])),
   );
 
   const [jobPrefs, setJobPrefs] = useState<JobPreferences | null>(null);
@@ -117,6 +121,21 @@ export default function JobsPage() {
     if (typePick.length > 0) {
       list = list.filter((j) => typePick.includes(j.type as (typeof JOB_TYPES)[number]));
     }
+    const workModePick = WORK_MODES.filter((w) => workModes[w]);
+    if (workModePick.length > 0) {
+      list = list.filter((j) => {
+        const location = j.location.toLowerCase();
+        const inferred =
+          location.includes("remote") && (location.includes("hybrid") || location.includes("onsite"))
+            ? "Hybrid"
+            : location.includes("remote")
+              ? "Remote"
+              : location.includes("hybrid")
+                ? "Hybrid"
+                : "Onsite";
+        return workModePick.includes(inferred as (typeof WORK_MODES)[number]);
+      });
+    }
 
     const kw = keyword.trim().toLowerCase();
     if (kw) {
@@ -142,7 +161,7 @@ export default function JobsPage() {
     }
 
     return list;
-  }, [categories, jobTypes, keyword, locationQ, quickCategory, sort]);
+  }, [categories, jobTypes, keyword, locationQ, quickCategory, sort, workModes]);
 
   const recommendedInFilter = useMemo(() => {
     if (!jobPrefs) return [] as Job[];
@@ -182,6 +201,7 @@ export default function JobsPage() {
     setQuickId("all");
     setCategories(Object.fromEntries(CATEGORIES.map((c, i) => [c, i === 0])));
     setJobTypes(Object.fromEntries(JOB_TYPES.map((t) => [t, false])));
+    setWorkModes(Object.fromEntries(WORK_MODES.map((w) => [w, false])));
     setSort("recent");
   }
 
@@ -302,6 +322,27 @@ export default function JobsPage() {
                     onClick={() => setJobType(type, !(jobTypes[type] ?? false))}
                   >
                     {type}
+                  </button>
+                </div>
+              ))}
+            </div>
+          </FilterAccordion>
+
+          <FilterAccordion title="Location Preference" defaultOpen>
+            <div className="flex flex-col gap-0.5 pt-2">
+              {WORK_MODES.map((mode) => (
+                <div key={mode} className="flex items-center gap-3 py-2">
+                  <Checkbox
+                    id={`job-workmode-${mode}`}
+                    checked={workModes[mode] ?? false}
+                    onChange={(v) => setWorkModes((prev) => ({ ...prev, [mode]: v }))}
+                  />
+                  <button
+                    type="button"
+                    className="min-w-0 flex-1 text-left text-[16px] font-normal leading-6 text-[#5b7575] hover:text-[#012730]"
+                    onClick={() => setWorkModes((prev) => ({ ...prev, [mode]: !prev[mode] }))}
+                  >
+                    {mode}
                   </button>
                 </div>
               ))}

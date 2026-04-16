@@ -69,6 +69,30 @@ export const GREEN_HEADER_RULES: GreenHeaderRule[] = [
     trailing: { href: "/profile", label: "Your tickets", icon: "tickets" },
   },
   {
+    id: "news",
+    match: (p) => p.startsWith("/news"),
+    headline: (active) => active.label,
+    trailing: null,
+  },
+  {
+    id: "movies",
+    match: (p) => p.startsWith("/movies"),
+    headline: (active) => active.label,
+    trailing: null,
+  },
+  {
+    id: "music",
+    match: (p) => p.startsWith("/music"),
+    headline: (active) => active.label,
+    trailing: null,
+  },
+  {
+    id: "discover",
+    match: (p) => p.startsWith("/discover"),
+    headline: (active) => active.label,
+    trailing: null,
+  },
+  {
     id: "default",
     match: () => true,
     headline: (active) => active.label,

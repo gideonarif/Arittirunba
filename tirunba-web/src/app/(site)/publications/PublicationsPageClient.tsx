@@ -79,6 +79,7 @@ export default function PublicationsPageClient({ ethiopicClassName }: { ethiopic
         secondary={secondary}
         query={query}
         ethiopicClassName={ethiopicClassName}
+        onRequestPrimaryTab={setPrimary}
       />
     </div>
   );

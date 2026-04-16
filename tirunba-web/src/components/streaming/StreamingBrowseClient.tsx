@@ -21,6 +21,7 @@ import {
 } from "@/lib/streaming-aggregates";
 
 const PREVIEW_COUNT = 4;
+const CATEGORY_SECTION_PREVIEW = 8;
 
 function StreamingCatalogRemainder({
   heading,
@@ -84,10 +85,6 @@ export default function StreamingBrowseClient() {
   const [movieLanguages, setMovieLanguages] = useState<string[]>([]);
   const [movieHighlight, setMovieHighlight] = useState("all");
 
-  const [expandedMovieSections, setExpandedMovieSections] = useState<Partial<Record<MovieHubSectionId, boolean>>>(
-    {},
-  );
-
   useEffect(() => {
     setMounted(true);
   }, []);
@@ -99,10 +96,6 @@ export default function StreamingBrowseClient() {
 
   function toggleRemind(id: string) {
     setReminded((r) => ({ ...r, [id]: !r[id] }));
-  }
-
-  function toggleMovieSection(id: MovieHubSectionId) {
-    setExpandedMovieSections((s) => ({ ...s, [id]: !s[id] }));
   }
 
   const hasAnyMovies = moviePool.length > 0;
@@ -145,9 +138,7 @@ export default function StreamingBrowseClient() {
               {MOVIE_HUB_SECTIONS.map(({ id, title }) => {
                 const row = moviesForHubSection(moviePool, id);
                 if (row.length === 0) return null;
-                const expanded = expandedMovieSections[id];
-                const visible = expanded ? row : row.slice(0, PREVIEW_COUNT);
-                const canExpand = row.length > PREVIEW_COUNT;
+                const visible = row.slice(0, PREVIEW_COUNT);
                 return (
                   <section key={id} aria-labelledby={`movie-section-${id}`}>
                     <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
@@ -162,15 +153,13 @@ export default function StreamingBrowseClient() {
                           {title}
                         </h2>
                       </div>
-                      {canExpand ? (
-                        <button
-                          type="button"
-                          onClick={() => toggleMovieSection(id)}
-                          className="self-start text-[14px] font-semibold text-[#5b7575] transition-colors hover:text-[#50ac40] sm:self-auto"
-                        >
-                          {expanded ? "See less ←" : "See more →"}
-                        </button>
-                      ) : null}
+                      <button
+                        type="button"
+                        onClick={() => setMovieHighlight(id)}
+                        className="self-start text-[14px] font-semibold text-[#5b7575] transition-colors hover:text-[#50ac40] sm:self-auto"
+                      >
+                        See more →
+                      </button>
                     </div>
                     <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:gap-5">
                       {visible.map((item) => (
@@ -214,39 +203,45 @@ export default function StreamingBrowseClient() {
                 </p>
               );
             }
-            const expanded = expandedMovieSections[id];
-            const visible = expanded ? row : row.slice(0, PREVIEW_COUNT);
-            const canExpand = row.length > PREVIEW_COUNT;
-            const more = remainingMovies(moviePool, id);
+            const byReleaseDate = [...row].sort(
+              (a, b) => new Date(b.releaseDate).getTime() - new Date(a.releaseDate).getTime(),
+            );
+            const newTitles = byReleaseDate.slice(0, CATEGORY_SECTION_PREVIEW);
+            const weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
+            const thisWeekTitles = byReleaseDate.filter(
+              (item) => new Date(item.releaseDate).getTime() >= weekAgo,
+            );
             return (
               <>
                 <section aria-labelledby={`movie-focus-${id}`}>
-                  <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-                    <div className="flex flex-col gap-1">
-                      <span className="text-[12px] font-semibold uppercase tracking-widest text-[#50ac40]">
-                        Highlights
-                      </span>
-                      <h2
-                        id={`movie-focus-${id}`}
-                        className="text-[22px] font-semibold leading-[30px] text-[#012730] sm:text-[28px] sm:leading-[36px]"
-                      >
-                        {title}
-                      </h2>
-                    </div>
-                    {canExpand ? (
-                      <button
-                        type="button"
-                        onClick={() => toggleMovieSection(id)}
-                        className="self-start text-[14px] font-semibold text-[#5b7575] transition-colors hover:text-[#50ac40] sm:self-auto"
-                      >
-                        {expanded ? "See less ←" : "See more →"}
-                      </button>
-                    ) : null}
+                  <div className="mb-6 flex flex-col gap-1">
+                    <span className="text-[12px] font-semibold uppercase tracking-widest text-[#50ac40]">
+                      Highlights
+                    </span>
+                    <h2
+                      id={`movie-focus-${id}`}
+                      className="text-[22px] font-semibold leading-[30px] text-[#012730] sm:text-[28px] sm:leading-[36px]"
+                    >
+                      {title}
+                    </h2>
+                  </div>
+                </section>
+                <section className="mb-10" aria-labelledby={`movie-focus-new-${id}`}>
+                  <div className="mb-4 flex flex-col gap-1">
+                    <span className="text-[12px] font-semibold uppercase tracking-widest text-[#50ac40]">
+                      New
+                    </span>
+                    <h3
+                      id={`movie-focus-new-${id}`}
+                      className="text-[20px] font-semibold leading-[28px] text-[#012730]"
+                    >
+                      New titles
+                    </h3>
                   </div>
                   <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:gap-5">
-                    {visible.map((item) => (
+                    {newTitles.map((item) => (
                       <StreamingPosterCard
-                        key={item.id}
+                        key={`new-${item.id}`}
                         item={item}
                         showRemind={isUpcoming(item.releaseDate)}
                         reminded={Boolean(reminded[item.id])}
@@ -260,14 +255,66 @@ export default function StreamingBrowseClient() {
                     ))}
                   </div>
                 </section>
-                <StreamingCatalogRemainder
-                  heading="More titles"
-                  description="Other matches for your filters outside this highlight."
-                  items={more}
-                  reminded={reminded}
-                  setModalItem={setModalItem}
-                  toggleRemind={toggleRemind}
-                />
+                <section className="mb-10" aria-labelledby={`movie-focus-week-${id}`}>
+                  <div className="mb-4 flex flex-col gap-1">
+                    <span className="text-[12px] font-semibold uppercase tracking-widest text-[#50ac40]">
+                      This Week
+                    </span>
+                    <div className="flex flex-col gap-1">
+                      <h2
+                        id={`movie-focus-week-${id}`}
+                        className="text-[20px] font-semibold leading-[28px] text-[#012730]"
+                      >
+                        This week
+                      </h2>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:gap-5">
+                    {(thisWeekTitles.length > 0 ? thisWeekTitles : newTitles).map((item) => (
+                      <StreamingPosterCard
+                        key={`week-${item.id}`}
+                        item={item}
+                        showRemind={isUpcoming(item.releaseDate)}
+                        reminded={Boolean(reminded[item.id])}
+                        onOpen={() => setModalItem(item)}
+                        onToggleRemind={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          toggleRemind(item.id);
+                        }}
+                      />
+                    ))}
+                  </div>
+                </section>
+                <section aria-labelledby={`movie-focus-all-${id}`}>
+                  <div className="mb-4 flex flex-col gap-1">
+                    <span className="text-[12px] font-semibold uppercase tracking-widest text-[#50ac40]">
+                      All
+                    </span>
+                    <h3
+                      id={`movie-focus-all-${id}`}
+                      className="text-[20px] font-semibold leading-[28px] text-[#012730]"
+                    >
+                      All {title}
+                    </h3>
+                  </div>
+                  <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 lg:gap-5">
+                    {row.map((item) => (
+                      <StreamingPosterCard
+                        key={`all-${item.id}`}
+                        item={item}
+                        showRemind={isUpcoming(item.releaseDate)}
+                        reminded={Boolean(reminded[item.id])}
+                        onOpen={() => setModalItem(item)}
+                        onToggleRemind={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          toggleRemind(item.id);
+                        }}
+                      />
+                    ))}
+                  </div>
+                </section>
               </>
             );
           })()

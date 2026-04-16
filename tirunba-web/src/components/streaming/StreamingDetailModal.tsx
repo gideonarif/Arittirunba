@@ -31,6 +31,13 @@ function formatReleaseLong(iso: string) {
   }
 }
 
+function jamiUsername(raw: string) {
+  return raw
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
 export default function StreamingDetailModal({
   item,
   open,
@@ -180,10 +187,16 @@ export default function StreamingDetailModal({
 
           <p className="text-[14px] leading-relaxed text-[#012730]">{item.synopsis}</p>
 
-          <p className="rounded-[10px] border border-[#e7e7e7] bg-[#f9f9f9] px-3 py-2.5 text-[12px] leading-snug text-[#5b7575]">
-            You’ll leave Tirunba to open {streamer.label}. If you’re signed in there, playback continues in their app
-            or site — we don’t host the content.
-          </p>
+          {item.kind === "movie" ? (
+            <p className="rounded-[10px] border border-[#e7e7e7] bg-[#f9f9f9] px-3 py-2.5 text-[12px] leading-snug text-[#5b7575]">
+              This title streams exclusively on Arts Plus.
+            </p>
+          ) : (
+            <p className="rounded-[10px] border border-[#e7e7e7] bg-[#f9f9f9] px-3 py-2.5 text-[12px] leading-snug text-[#5b7575]">
+              You’ll leave Tirunba to open {streamer.label}. If you’re signed in there, playback continues in their app
+              or site — we don’t host the content.
+            </p>
+          )}
 
           <div className="mt-auto flex flex-col gap-2 border-t border-[#f2f2f2] pt-4">
             <a
@@ -194,6 +207,16 @@ export default function StreamingDetailModal({
             >
               {ctaLabel}
             </a>
+            {item.kind === "music" ? (
+              <a
+                href={`https://jami.bio/${jamiUsername(item.artist)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-11 items-center justify-center rounded-[10px] border border-[#e7e7e7] bg-white text-[14px] font-semibold text-[#012730] transition-colors hover:border-[#50ac40]"
+              >
+                Tip the Artist
+              </a>
+            ) : null}
             {showRemind ? (
               <button
                 type="button"

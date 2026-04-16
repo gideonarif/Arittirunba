@@ -29,6 +29,13 @@ const MUSIC_CARD_SQUARE =
   "relative aspect-square w-full overflow-hidden rounded-[12px] bg-[#e8ecec] shadow-[0px_8px_24px_-8px_rgba(88,92,95,0.12)]";
 const MUSIC_CARD_IMAGE_SIZES = "(max-width: 640px) 10.5rem, 11.5rem";
 
+function jamiUsername(raw: string) {
+  return raw
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
 function ProviderPill({
   streamerId,
   className = "",
@@ -169,6 +176,14 @@ export default function MusicStreamingClient() {
                         <span className="text-[#5b7575]/80">Provider · </span>
                         {streamer.label}
                       </p>
+                      <a
+                        href={`https://jami.bio/${jamiUsername(artist.name)}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-1 inline-flex text-[11px] font-semibold text-[#012730] underline-offset-2 hover:text-[#50ac40] hover:underline"
+                      >
+                        Tip the Artist
+                      </a>
                     </div>
                   </div>
                 );

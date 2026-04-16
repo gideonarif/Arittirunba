@@ -11,6 +11,7 @@ export { EventCoverImage } from "@/components/ui/EventCoverImage";
 export { EventFeaturedCard } from "@/components/ui/EventFeaturedCard";
 export { EventNearbyCard } from "@/components/ui/EventNearbyCard";
 export { EventRowListingCard } from "@/components/ui/EventRowListingCard";
+export { EventDetailModal } from "@/components/ui/EventDetailModal";
 export { EventListingCard, type EventListingCardProps } from "@/components/ui/EventListingCard";
 export { default as NewsCard } from "@/components/ui/NewsCard";
 export { default as NewsCardFull } from "@/components/ui/NewsCardFull";

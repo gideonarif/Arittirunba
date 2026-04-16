@@ -1,6 +1,13 @@
 import type { Metadata } from "next";
 import ServicePlaceholderPage from "@/components/site/ServicePlaceholderPage";
+import {
+  DISCOVER_PROVIDER_CATEGORIES,
+  type DiscoverProviderCategory,
+} from "@/lib/discover-providers-data";
 import { discoverPlaceholderDescription, serviceForDiscoverPath } from "@/lib/discover-service";
+import DiscoverServicesClient from "./_components/DiscoverServicesClient";
+import DiscoverProvidersClient from "./_components/DiscoverProvidersClient";
+import TourTravelDiscoverClient from "./_components/TourTravelDiscoverClient";
 
 type Props = { searchParams: Promise<{ cat?: string }> };
 
@@ -13,6 +20,11 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 
 export default async function DiscoverPage({ searchParams }: Props) {
   const { cat } = await searchParams;
+  const discoverProviderCat = cat as DiscoverProviderCategory | undefined;
+  if (discoverProviderCat && DISCOVER_PROVIDER_CATEGORIES.includes(discoverProviderCat)) {
+    return <DiscoverProvidersClient category={discoverProviderCat} />;
+  }
+
   const service = serviceForDiscoverPath(cat);
 
   if (!service) {
@@ -26,6 +38,14 @@ export default async function DiscoverPage({ searchParams }: Props) {
         }
       />
     );
+  }
+
+  if (service.id === "tour") {
+    return <TourTravelDiscoverClient />;
+  }
+
+  if (service.id === "discover") {
+    return <DiscoverServicesClient />;
   }
 
   return (
