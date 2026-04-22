@@ -18,7 +18,6 @@ export default function BlogCreatorStickyHeader({
             <img src={creator.avatarSrc} alt={creator.authorName} className="size-full object-cover" />
           </div>
           <div className="min-w-0 flex-1">
-            <p className="text-[11px] font-bold uppercase tracking-[1px] text-white/80">Creator profile</p>
             <p className="text-[20px] font-semibold leading-tight text-white">{creator.authorName}</p>
             <p className="mt-1 text-[12px] text-white/90">{creator.channels.join(" · ")}</p>
           </div>

@@ -11,11 +11,13 @@
 
 import Link from "next/link";
 import { Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
-import { usePathname, useSearchParams } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import NewsChromeStickyNav from "@/app/(site)/news/_components/NewsChromeStickyNav";
 import Button from "@/design-system/buttons";
+import SearchInput from "@/design-system/search";
 import { dsShadow } from "@/design-system/effects";
 import TirunbaLogoWhite from "@/components/brand/TirunbaLogoWhite";
+import { PUBLICATIONS_MOCK } from "@/lib/publications-data";
 import { SITE_TOP_BAR } from "@/lib/site-top-bar-config";
 import { resolveGreenHeaderDisplay, type GreenHeaderTrailing } from "@/lib/service-green-header-config";
 import { isServiceTabActive } from "@/lib/service-nav-active";
@@ -502,16 +504,52 @@ function GreenHeaderTrailingLink({ trailing }: { trailing: GreenHeaderTrailing }
   );
 }
 
+function PublicationsHeaderSearch() {
+  const pathname = usePathname();
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const query = searchParams.get("q") ?? "";
+
+  function pushQuery(next: string) {
+    const p = new URLSearchParams(searchParams.toString());
+    const trimmed = next.trim();
+    if (trimmed) p.set("q", trimmed);
+    else p.delete("q");
+    const qs = p.toString();
+    router.push(qs ? `${pathname}?${qs}` : pathname);
+  }
+
+  return (
+    <SearchInput
+      variant="full"
+      surface="marketplace"
+      placeholder="Search"
+      options={PUBLICATIONS_MOCK.map((p) => p.title)}
+      value={query}
+      onChange={pushQuery}
+      onSearch={pushQuery}
+      onSelect={pushQuery}
+      className="w-full min-w-[150px] max-w-[551px]"
+    />
+  );
+}
+
 /* ── Tier 3: green context bar (Figma `489:15283`) ─────────────────────── */
 
 export function SiteNavbarContextBar() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
+
+  // News now renders its dedicated Figma service header in NewsChromeStickyNav.
+  // Hide the generic context bar here to avoid duplicate "News" green sections.
+  if (pathname.startsWith("/news")) return null;
+
   const resolved = resolveGreenHeaderDisplay(pathname, searchParams);
 
   if (!resolved) return null;
 
   const { headline, trailing } = resolved;
+  const showPublicationsSearch = pathname.startsWith("/publications");
 
   return (
     <div
@@ -519,18 +557,21 @@ export function SiteNavbarContextBar() {
       data-name="SiteNavbarContextBar"
       data-node-id="489:15283"
     >
-      <div className="mx-auto flex w-full max-w-[1400px] items-center justify-between">
+      <div className="mx-auto flex w-full max-w-[1400px] items-center justify-between gap-3">
         <p
-          className="min-w-0 flex-1 break-words pr-3 font-sans text-[20px] font-semibold leading-7 text-white sm:text-[24px] sm:leading-8"
+          className="min-w-0 break-words pr-3 font-sans text-[20px] font-semibold leading-7 text-white sm:text-[24px] sm:leading-8"
           data-node-id="489:15286"
         >
           {headline}
         </p>
-        {trailing && (
-          <div className="relative shrink-0">
-            <GreenHeaderTrailingLink trailing={trailing} />
-          </div>
-        )}
+        <div className="flex min-w-0 flex-1 items-center justify-end gap-3">
+          {showPublicationsSearch && <PublicationsHeaderSearch />}
+          {trailing && (
+            <div className="relative shrink-0">
+              <GreenHeaderTrailingLink trailing={trailing} />
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );

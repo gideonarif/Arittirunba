@@ -18,7 +18,6 @@ export default function EventsMarketplaceHero() {
     >
       <div className="flex flex-col items-stretch gap-8 lg:flex-row lg:items-center lg:gap-4">
         <div className="flex max-w-xl shrink-0 flex-col gap-2">
-          <p className="text-xs font-bold uppercase tracking-[1.2px] text-white/80">Events Marketplace</p>
           <h2
             id="events-marketplace-heading"
             className="text-[24px] font-bold leading-snug text-white sm:text-[28px] sm:leading-[1.35]"

@@ -36,7 +36,6 @@ export default async function NewsProviderProfilePage({ params }: { params: Prom
           <span className="mx-2 text-[#e7e7e7]">/</span>
           <span className="text-[#012730]">{title}</span>
         </nav>
-        <p className="mb-2 text-[12px] font-semibold uppercase tracking-widest text-[#50ac40]">Content provider</p>
         <h1 className="text-[32px] font-semibold leading-[40px] text-[#012730]">{title}</h1>
         <p className="mt-3 max-w-2xl text-[15px] leading-[26px] text-[#5b7575]">
           {meta?.description ?? "News from this outlet, aggregated on Tirunba for easy discovery."}

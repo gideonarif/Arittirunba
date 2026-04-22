@@ -138,8 +138,7 @@ export default function MusicStreamingClient() {
         aria-labelledby="heading-music-artists"
       >
         <div className="mx-auto max-w-[1400px] px-4 py-10 sm:px-6 xl:px-[100px]">
-          <div className="mb-6 flex flex-col gap-1">
-            <span className="text-[12px] font-semibold uppercase tracking-widest text-[#50ac40]">Browse</span>
+          <div className="mb-6 flex flex-col">
             <h2
               id="heading-music-artists"
               className="text-[22px] font-semibold leading-[30px] text-[#012730] sm:text-[28px] sm:leading-[36px]"
@@ -202,8 +201,7 @@ export default function MusicStreamingClient() {
           <>
             {newRelease ? (
               <section className="mb-14 lg:mb-16" aria-labelledby="music-new-release-heading">
-                <div className="mb-4 flex flex-col gap-1">
-                  <span className="text-[12px] font-semibold uppercase tracking-widest text-[#50ac40]">Featured</span>
+                <div className="mb-4 flex flex-col">
                   <h2
                     id="music-new-release-heading"
                     className="text-[22px] font-semibold leading-[30px] text-[#012730] sm:text-[28px] sm:leading-[36px]"
@@ -239,8 +237,7 @@ export default function MusicStreamingClient() {
 
             {trendingMusics.length > 0 ? (
               <section className="mb-14 lg:mb-16" aria-labelledby="music-trending-heading">
-                <div className="mb-4 flex flex-col gap-1">
-                  <span className="text-[12px] font-semibold uppercase tracking-widest text-[#50ac40]">Popular</span>
+                <div className="mb-4 flex flex-col">
                   <h2
                     id="music-trending-heading"
                     className="text-[22px] font-semibold leading-[30px] text-[#012730] sm:text-[28px] sm:leading-[36px]"
@@ -277,8 +274,7 @@ export default function MusicStreamingClient() {
             ) : null}
 
             <section aria-labelledby="music-all-heading">
-              <div className="mb-4 flex flex-col gap-1">
-                <span className="text-[12px] font-semibold uppercase tracking-widest text-[#50ac40]">Catalog</span>
+              <div className="mb-4 flex flex-col">
                 <h2
                   id="music-all-heading"
                   className="text-[22px] font-semibold leading-[30px] text-[#012730] sm:text-[28px] sm:leading-[36px]"

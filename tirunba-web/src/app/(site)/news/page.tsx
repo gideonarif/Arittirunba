@@ -145,8 +145,7 @@ function CategoriesTwoColumnSection({
 
   return (
     <section className="px-4 sm:px-6 lg:px-12 xl:px-[100px] py-10">
-      <div className="mb-6 flex flex-col gap-1">
-        <span className="text-[12px] font-semibold uppercase tracking-widest text-[#50ac40]">Categories</span>
+      <div className="mb-6 flex flex-col">
         <h2 className="text-[28px] font-semibold leading-[36px] text-[#012730]">Category Highlights</h2>
       </div>
 
@@ -189,10 +188,10 @@ function CategoriesTwoColumnSection({
 
 /* ── Section header ──────────────────────────────────────────────────── */
 function SectionTitle({ label, title, href }: { label?: string; title: string; href?: string }) {
+  void label;
   return (
     <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-      <div className="flex flex-col gap-1">
-        {label && <span className="text-[12px] font-semibold uppercase tracking-widest text-[#50ac40]">{label}</span>}
+      <div className="flex flex-col">
         <h2 className="text-[28px] font-semibold leading-[36px] text-[#012730]">{title}</h2>
       </div>
       {href ? (
@@ -217,13 +216,13 @@ function HubPreviewSection({
   activeType: NewsType;
   articles: typeof NEWS;
 }) {
+  void label;
   const preview = articles.slice(0, 6);
   if (preview.length === 0) return null;
   return (
     <section className="px-4 sm:px-6 lg:px-12 xl:px-[100px] py-10">
       <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div className="flex flex-col gap-1">
-          <span className="text-[12px] font-semibold uppercase tracking-widest text-[#50ac40]">{label}</span>
+        <div className="flex flex-col">
           <h2 className="text-[28px] font-semibold leading-[36px] text-[#012730]">{title}</h2>
         </div>
         <Link

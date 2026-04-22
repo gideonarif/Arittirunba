@@ -22,29 +22,23 @@
 
 import { useEffect, useRef, useState } from "react";
 
-/* ── Assets ─────────────────────────────────────────────────────────── */
-const imgSearchDark  = "http://localhost:3845/assets/700521cc3a306c84e64fc99427671381c9d6b105.svg";
-const imgSearchLight = "http://localhost:3845/assets/6bf2e11643593f55158bbc6f209b55c94d3112a5.svg";
-const imgVectorA     = "http://localhost:3845/assets/398d0daaef683a0cb0f3bcd3ceed87fdc62f8359.svg";
-const imgVectorB     = "http://localhost:3845/assets/f594f70a686222534b7e0f768e79e324c779a49e.svg";
+function SearchIcon({ active }: { active: boolean }) {
+  const tone = active ? "#3fa8be" : "#5b7575";
+  return (
+    <svg className="size-[24px] shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden>
+      <circle cx="11" cy="11" r="6.75" stroke={tone} strokeWidth="1.5" />
+      <path d="M16 16L20 20" stroke={tone} strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  );
+}
 
 /* ── Clear (X) icon ──────────────────────────────────────────────────── */
 function ClearIcon() {
   return (
-    <div className="overflow-clip relative shrink-0 size-[16px]">
-      <div className="absolute inset-1/4">
-        <div className="absolute inset-[-12.5%]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={imgVectorA} alt="" className="block max-w-none size-full" />
-        </div>
-      </div>
-      <div className="absolute inset-1/4">
-        <div className="absolute inset-[-12.5%]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={imgVectorB} alt="" className="block max-w-none size-full" />
-        </div>
-      </div>
-    </div>
+    <svg className="size-[16px] shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden>
+      <path d="M4 4L12 12" stroke="#5b7575" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M12 4L4 12" stroke="#5b7575" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
   );
 }
 
@@ -161,8 +155,7 @@ export default function SearchInput({
         className={`bg-white border border-[#e7e7e7] flex items-center justify-center rounded-[8px] size-[48px] hover:border-[#3fa8be] transition-colors ${className}`}
         aria-label="Open search"
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={imgSearchDark} alt="" className="size-[24px]" />
+        <SearchIcon active={false} />
       </button>
     );
   }
@@ -180,12 +173,7 @@ export default function SearchInput({
           ${showDropdown ? "rounded-b-none" : ""}`}
       >
         {/* Search icon — teal when active */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={isActive ? imgSearchLight : imgSearchDark}
-          alt=""
-          className="size-[24px] shrink-0"
-        />
+        <SearchIcon active={isActive} />
 
         {/* Text input */}
         <input

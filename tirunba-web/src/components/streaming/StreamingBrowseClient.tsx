@@ -45,7 +45,6 @@ function StreamingCatalogRemainder({
       aria-labelledby="streaming-catalog-remainder-heading"
     >
       <div className="mb-6 flex max-w-2xl flex-col gap-2">
-        <span className="text-[12px] font-semibold uppercase tracking-widest text-[#50ac40]">Catalog</span>
         <h2
           id="streaming-catalog-remainder-heading"
           className="text-[22px] font-semibold leading-[30px] text-[#012730] sm:text-[28px] sm:leading-[36px]"
@@ -142,10 +141,7 @@ export default function StreamingBrowseClient() {
                 return (
                   <section key={id} aria-labelledby={`movie-section-${id}`}>
                     <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-                      <div className="flex flex-col gap-1">
-                        <span className="text-[12px] font-semibold uppercase tracking-widest text-[#50ac40]">
-                          Browse
-                        </span>
+                      <div className="flex flex-col">
                         <h2
                           id={`movie-section-${id}`}
                           className="text-[22px] font-semibold leading-[30px] text-[#012730] sm:text-[28px] sm:leading-[36px]"
@@ -214,10 +210,7 @@ export default function StreamingBrowseClient() {
             return (
               <>
                 <section aria-labelledby={`movie-focus-${id}`}>
-                  <div className="mb-6 flex flex-col gap-1">
-                    <span className="text-[12px] font-semibold uppercase tracking-widest text-[#50ac40]">
-                      Highlights
-                    </span>
+                  <div className="mb-6 flex flex-col">
                     <h2
                       id={`movie-focus-${id}`}
                       className="text-[22px] font-semibold leading-[30px] text-[#012730] sm:text-[28px] sm:leading-[36px]"
@@ -227,10 +220,7 @@ export default function StreamingBrowseClient() {
                   </div>
                 </section>
                 <section className="mb-10" aria-labelledby={`movie-focus-new-${id}`}>
-                  <div className="mb-4 flex flex-col gap-1">
-                    <span className="text-[12px] font-semibold uppercase tracking-widest text-[#50ac40]">
-                      New
-                    </span>
+                  <div className="mb-4 flex flex-col">
                     <h3
                       id={`movie-focus-new-${id}`}
                       className="text-[20px] font-semibold leading-[28px] text-[#012730]"
@@ -256,18 +246,13 @@ export default function StreamingBrowseClient() {
                   </div>
                 </section>
                 <section className="mb-10" aria-labelledby={`movie-focus-week-${id}`}>
-                  <div className="mb-4 flex flex-col gap-1">
-                    <span className="text-[12px] font-semibold uppercase tracking-widest text-[#50ac40]">
-                      This Week
-                    </span>
-                    <div className="flex flex-col gap-1">
-                      <h2
-                        id={`movie-focus-week-${id}`}
-                        className="text-[20px] font-semibold leading-[28px] text-[#012730]"
-                      >
-                        This week
-                      </h2>
-                    </div>
+                  <div className="mb-4 flex flex-col">
+                    <h2
+                      id={`movie-focus-week-${id}`}
+                      className="text-[20px] font-semibold leading-[28px] text-[#012730]"
+                    >
+                      This week
+                    </h2>
                   </div>
                   <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:gap-5">
                     {(thisWeekTitles.length > 0 ? thisWeekTitles : newTitles).map((item) => (
@@ -287,10 +272,7 @@ export default function StreamingBrowseClient() {
                   </div>
                 </section>
                 <section aria-labelledby={`movie-focus-all-${id}`}>
-                  <div className="mb-4 flex flex-col gap-1">
-                    <span className="text-[12px] font-semibold uppercase tracking-widest text-[#50ac40]">
-                      All
-                    </span>
+                  <div className="mb-4 flex flex-col">
                     <h3
                       id={`movie-focus-all-${id}`}
                       className="text-[20px] font-semibold leading-[28px] text-[#012730]"

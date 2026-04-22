@@ -61,8 +61,7 @@ export default function NewsVideoHubSection({
   if (articles.length === 0) {
     return (
       <section className="px-4 py-10 sm:px-6 lg:px-12 xl:px-[100px]">
-        <div className="mb-6 flex flex-col gap-1">
-          <span className="text-[12px] font-semibold uppercase tracking-widest text-[#50ac40]">Watch</span>
+        <div className="mb-6 flex flex-col">
           <h2 className="text-[28px] font-semibold leading-[36px] text-[#012730]">Video News</h2>
         </div>
         <p className="rounded-[12px] border border-[#e7e7e7] bg-white px-5 py-8 text-center text-[15px] text-[#5b7575]">
@@ -74,8 +73,7 @@ export default function NewsVideoHubSection({
 
   return (
     <div className="px-4 py-10 sm:px-6 lg:px-12 xl:px-[100px]">
-      <div className="mb-8 flex flex-col gap-1">
-        <span className="text-[12px] font-semibold uppercase tracking-widest text-[#50ac40]">Watch</span>
+      <div className="mb-8 flex flex-col">
         <h1 className="text-[28px] font-semibold leading-[36px] text-[#012730]">Video News</h1>
       </div>
 
@@ -129,7 +127,7 @@ export default function NewsVideoHubSection({
         </div>
 
         <aside className="flex min-w-0 flex-col gap-4">
-          <h3 className="text-[12px] font-semibold uppercase tracking-widest text-[#50ac40]">Related videos</h3>
+          <h3 className="text-[18px] font-semibold text-[#012730]">Related videos</h3>
           <ul className="flex flex-col gap-3">
             {related.map((a) => {
               const idx = articles.findIndex((x) => x.id === a.id);
@@ -191,9 +189,8 @@ export default function NewsVideoHubSection({
 
       {/* In case you missed */}
       <section className="mb-14">
-        <div className="mb-6 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
-          <div className="flex flex-col gap-1">
-            <span className="text-[12px] font-semibold uppercase tracking-widest text-[#50ac40]">Don&apos;t miss</span>
+        <div className="mb-6 flex flex-col sm:flex-row sm:items-end sm:justify-between">
+          <div className="flex flex-col">
             <h3 className="text-[22px] font-semibold leading-[28px] text-[#012730]">In case you missed</h3>
           </div>
         </div>
@@ -221,8 +218,7 @@ export default function NewsVideoHubSection({
         className="rounded-[16px] border border-[#e7e7e7] bg-white p-6 sm:p-8"
         style={{ boxShadow: "0px 4px 16px 0px rgba(88,92,95,0.08)" }}
       >
-        <h3 className="mb-3 text-[12px] font-semibold uppercase tracking-widest text-[#50ac40]">About</h3>
-        <h4 className="mb-4 text-[20px] font-semibold text-[#012730]">Tirunba Video News</h4>
+        <h3 className="mb-4 text-[20px] font-semibold text-[#012730]">Tirunba Video News</h3>
         <p className="mb-4 text-[15px] leading-[26px] text-[#5b7575]">
           Tirunba Video News brings you reports from across Ethiopia and East Africa — business, technology, agriculture,
           energy, and culture — in a format you can watch on any device. Our editors curate explainers, field reports, and

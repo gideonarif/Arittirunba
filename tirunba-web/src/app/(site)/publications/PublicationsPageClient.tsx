@@ -1,21 +1,19 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import SearchInput from "@/design-system/search";
+import { useSearchParams } from "next/navigation";
+import { useState } from "react";
 import PublicationsBrowseBody, { type PublicationsPrimaryTab } from "./_components/PublicationsBrowseBody";
 import {
   PUBLICATION_SECONDARY_FILTERS,
-  PUBLICATIONS_MOCK,
   PUBLICATIONS_PRIMARY_TABS,
   type PublicationSecondaryFilter,
 } from "@/lib/publications-data";
 
 export default function PublicationsPageClient({ ethiopicClassName }: { ethiopicClassName: string }) {
+  const searchParams = useSearchParams();
   const [primary, setPrimary] = useState<PublicationsPrimaryTab>("All");
   const [secondary, setSecondary] = useState<PublicationSecondaryFilter>("This week");
-  const [query, setQuery] = useState("");
-
-  const suggestions = useMemo(() => PUBLICATIONS_MOCK.map((p) => p.title), []);
+  const query = searchParams.get("q") ?? "";
 
   return (
     <div className="min-h-screen bg-[#f9f9f9]">
@@ -40,15 +38,6 @@ export default function PublicationsPageClient({ ethiopicClassName }: { ethiopic
               );
             })}
           </div>
-          <SearchInput
-            variant="full"
-            surface="marketplace"
-            placeholder="Search"
-            options={suggestions}
-            value={query}
-            onChange={setQuery}
-            className="min-h-12 min-w-[150px] w-full flex-1 sm:max-w-none"
-          />
         </div>
       </div>
 
