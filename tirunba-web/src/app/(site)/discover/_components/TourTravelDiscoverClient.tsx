@@ -144,25 +144,30 @@ export default function TourTravelDiscoverClient() {
       </section>
 
       <section className="bg-white px-4 py-3 sm:px-6 xl:px-[100px]">
-        <div className="mx-auto flex w-full max-w-[1400px] flex-wrap gap-2">
-          {FILTERS.map((item) => {
-            const active = item.id === filter;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setFilter(item.id)}
-                className={[
-                  "h-8 rounded-[32px] px-4 text-[12px] transition-colors",
-                  active
-                    ? "border border-[var(--color-primary)] border-t-4 bg-white font-semibold text-[#012730]"
-                    : "border border-[#f2f2f2] bg-white text-[#5b7575]",
-                ].join(" ")}
-              >
-                {item.label}
-              </button>
-            );
-          })}
+        <div className="mx-auto w-full max-w-[1400px]">
+          <div className="relative">
+            <div className="flex gap-2 overflow-x-auto whitespace-nowrap pe-8 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              {FILTERS.map((item) => {
+                const active = item.id === filter;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setFilter(item.id)}
+                    className={[
+                      "h-8 shrink-0 rounded-[32px] px-4 text-[12px] transition-colors",
+                      active
+                        ? "border border-[var(--color-primary)] border-t-4 bg-white font-semibold text-[#012730]"
+                        : "border border-[#f2f2f2] bg-white text-[#5b7575]",
+                    ].join(" ")}
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
+            </div>
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-white to-transparent" />
+          </div>
         </div>
       </section>
 
@@ -171,9 +176,6 @@ export default function TourTravelDiscoverClient() {
           <div className="space-y-4 rounded-[12px] bg-white p-4">
             <div className="flex items-center justify-between gap-3">
               <h2 className="text-[24px] font-semibold leading-8 text-[#012730]">This week</h2>
-              <Link href="/discover?cat=travel" className="text-[14px] underline text-[#012730]">
-                See more
-              </Link>
             </div>
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
               {thisWeekTrips.length > 0
@@ -183,6 +185,14 @@ export default function TourTravelDiscoverClient() {
                     </Link>
                   ))
                 : null}
+            </div>
+            <div className="flex justify-center pt-1">
+              <Link
+                href="/discover?cat=travel"
+                className="inline-flex min-h-10 items-center justify-center rounded-full border border-[#e7e7e7] bg-white px-5 text-[14px] font-semibold text-[#012730] transition-colors hover:border-[#50ac40] hover:text-[#50ac40]"
+              >
+                See more
+              </Link>
             </div>
           </div>
 

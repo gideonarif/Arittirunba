@@ -91,24 +91,27 @@ export default function LibraryPageClient({ ethiopicClassName }: { ethiopicClass
     <div className="min-h-screen bg-[#f9f9f9]">
       <div className="w-full bg-white px-4 py-4 sm:px-6 lg:px-12 xl:px-[100px]">
         <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
-          <div className="flex flex-wrap gap-3 sm:gap-4">
-            {PUBLICATIONS_PRIMARY_TABS.map((tab) => {
-              const active = primary === tab;
-              return (
-                <button
-                  key={tab}
-                  type="button"
-                  onClick={() => setPrimary(tab)}
-                  className={`flex h-10 w-[min(100%,120px)] min-w-0 shrink-0 items-center justify-center rounded-2xl px-4 text-center text-xs transition-shadow sm:w-[120px] ${
-                    active
-                      ? "bg-[#50ac40] font-semibold text-white shadow-[0px_16px_32px_0px_rgba(88,92,95,0.1)]"
-                      : "border border-[#e7e7e7] bg-[#f9f9f9] font-normal text-[#5b7575]"
-                  }`}
-                >
-                  {tab}
-                </button>
-              );
-            })}
+          <div className="relative">
+            <div className="flex gap-3 overflow-x-auto whitespace-nowrap pb-1 pe-8 sm:gap-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              {PUBLICATIONS_PRIMARY_TABS.map((tab) => {
+                const active = primary === tab;
+                return (
+                  <button
+                    key={tab}
+                    type="button"
+                    onClick={() => setPrimary(tab)}
+                    className={`flex h-10 w-[120px] shrink-0 items-center justify-center rounded-2xl px-4 text-center text-xs transition-shadow ${
+                      active
+                        ? "bg-[#50ac40] font-semibold text-white shadow-[0px_16px_32px_0px_rgba(88,92,95,0.1)]"
+                        : "border border-[#e7e7e7] bg-[#f9f9f9] font-normal text-[#5b7575]"
+                    }`}
+                  >
+                    {tab}
+                  </button>
+                );
+              })}
+            </div>
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-white to-transparent" />
           </div>
           <SearchInput
             variant="full"

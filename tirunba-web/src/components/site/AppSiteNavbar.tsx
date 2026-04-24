@@ -580,9 +580,12 @@ export function SiteNavbarContextBar() {
 /* ── Sticky stack: service tabs + context + news subnav ────────────────── */
 
 export function SiteNavbarStickySection() {
+  const pathname = usePathname();
+  const isHomepage = pathname === "/";
+
   return (
     <>
-      <SiteNavbarServiceTabs />
+      {!isHomepage && <SiteNavbarServiceTabs />}
       <SiteNavbarContextBar />
       <NewsChromeStickyNav />
     </>

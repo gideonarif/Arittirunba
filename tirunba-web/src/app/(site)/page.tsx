@@ -3,6 +3,8 @@ import Link from "next/link";
 import HomepageHeroSection from "./_components/HomepageHeroSection";
 import { StoreDownloadBadges } from "@/design-system/patterns";
 import { homeMarketingImages } from "@/lib/home-marketing-images";
+import { SERVICES } from "@/lib/services-config";
+import { SERVICE_NAV_FIGMA } from "@/lib/service-nav-figma";
 
 /* Figma `557:410` hero (photo uses scrims below) + `557:377` stats strip */
 const HERO_PHOTO_SCRIM =
@@ -149,6 +151,62 @@ function SectionTitle({ title, subtitle }: { title: string; subtitle: string }) 
   );
 }
 
+const HOMEPAGE_SERVICE_ORDER = [
+  "news",
+  "events",
+  "blogs",
+  "publications",
+  "jobs",
+  "podcasts",
+  "music",
+  "movies",
+  "tour",
+  "shopping",
+  "discover",
+] as const;
+
+const HOMEPAGE_SERVICE_LABEL_OVERRIDES: Record<string, string> = {
+  discover: "Discover Services",
+};
+
+function HomepageServicesDirectory() {
+  const servicesById = Object.fromEntries(SERVICES.map((service) => [service.id, service]));
+  const figmaById = Object.fromEntries(SERVICE_NAV_FIGMA.map((item) => [item.serviceId, item]));
+  const cards = HOMEPAGE_SERVICE_ORDER.map((id) => {
+    const service = servicesById[id];
+    if (!service) return null;
+    const figma = figmaById[id];
+    if (!figma) return null;
+    return {
+      id,
+      href: service.href,
+      label: HOMEPAGE_SERVICE_LABEL_OVERRIDES[id] ?? service.label,
+      iconSrc: figma.iconSrc,
+      tileStyle: figma.tileStyle,
+    };
+  }).filter((card): card is NonNullable<typeof card> => card !== null);
+
+  return (
+    <section className="bg-[#f3f3f3] px-4 py-5 sm:px-6 lg:px-12 xl:px-[100px]">
+      <div className="mx-auto w-full max-w-[1320px]">
+        <div className="grid grid-cols-4 gap-x-3 gap-y-5 sm:gap-x-4 sm:gap-y-6 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-7">
+          {cards.map((card) => (
+            <Link key={card.id} href={card.href} className="flex min-w-0 flex-col items-center gap-2 text-center">
+              <div className="flex size-[46px] items-center justify-center rounded-xl sm:size-[52px]" style={card.tileStyle}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={card.iconSrc} alt="" className="size-[18px] object-contain sm:size-[20px]" />
+              </div>
+              <span className="line-clamp-2 text-[13px] font-medium leading-[17px] text-[#012730] sm:text-[14px] sm:leading-[18px]">
+                {card.label}
+              </span>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 const HOMEPAGE_STATS = [
   ["12,000+", "News Articles"],
   ["4,800+", "Active Job Listings"],
@@ -209,10 +267,11 @@ function HomepageStatsStrip() {
 export default function HomePage() {
   return (
     <div className="bg-white">
+      <HomepageServicesDirectory />
 
       {/* ── Hero + stats — Figma `561:410`, `557:377` ───────────────────── */}
       <div className="w-full">
-        <section className="relative w-full min-h-[min(100dvh,760px)] overflow-hidden shadow-[0px_16px_40px_-12px_rgba(56,134,56,0.35)] sm:min-h-[560px]">
+        <section className="relative w-full overflow-hidden py-8 shadow-[0px_16px_40px_-12px_rgba(56,134,56,0.35)]">
           <Image
             src={homeMarketingImages.heroBackground.src}
             alt={homeMarketingImages.heroBackground.alt}
@@ -228,7 +287,7 @@ export default function HomePage() {
               backgroundImage: `${HERO_PHOTO_VIGNETTE}, ${HERO_PHOTO_SCRIM}`,
             }}
           />
-          <div className="relative z-10 flex min-h-[min(100dvh,760px)] flex-col justify-center sm:min-h-[560px]">
+          <div className="relative z-10 flex flex-col justify-center">
             <HomepageHeroSection />
           </div>
         </section>

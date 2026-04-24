@@ -411,28 +411,14 @@ export function PublicationSectionHeader({
   seeMoreHref?: string;
   onSeeMore?: () => void;
 }) {
+  void seeMoreHref;
+  void onSeeMore;
   return (
-    <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
+    <div className="flex flex-col gap-2 sm:gap-4">
       <div className="min-w-0 flex-1">
         <h2 className="text-xl font-semibold leading-6 text-[#012730]">{title}</h2>
         {subtitle ? <p className="mt-1 text-xs leading-[19.5px] text-[#5b7575]">{subtitle}</p> : null}
       </div>
-      {onSeeMore ? (
-        <button
-          type="button"
-          onClick={onSeeMore}
-          className="shrink-0 text-sm font-normal leading-[21px] text-[#012730] underline decoration-solid sm:pb-0.5"
-        >
-          See more
-        </button>
-      ) : seeMoreHref ? (
-        <Link
-          href={seeMoreHref}
-          className="shrink-0 text-sm font-normal leading-[21px] text-[#012730] underline decoration-solid sm:pb-0.5"
-        >
-          See more
-        </Link>
-      ) : null}
     </div>
   );
 }

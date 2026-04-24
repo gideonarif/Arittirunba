@@ -62,13 +62,15 @@ function SectionTitleRow({
   /** When false, hides the chevron link (e.g. All stores strip uses trailing card only). */
   showLink?: boolean;
 }) {
+  void href;
+  void linkLabel;
+  void showLink;
   return (
     <div className="flex min-h-[57px] items-start justify-between gap-4">
       <div className="flex min-w-0 flex-col gap-1">
         <h2 className="text-[24px] font-bold leading-[33px] tracking-[-0.6px] text-[#012730]">{title}</h2>
         <p className="text-[14px] leading-5 text-[#5b7575]">{subtitle}</p>
       </div>
-      {showLink ? <ViewMoreChevron href={href}>{linkLabel}</ViewMoreChevron> : null}
     </div>
   );
 }
@@ -153,26 +155,32 @@ function ShopPageInner() {
           aria-label="Product categories"
         >
           <div className="mx-auto w-full max-w-[1521px]">
-            <div className="flex flex-wrap gap-2" role="tablist">
-              {CATEGORIES.map((cat) => {
-                const active = activeCat === cat;
-                return (
-                  <button
-                    key={cat}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => selectCategory(cat)}
-                    className={`flex h-[41px] shrink-0 items-center justify-center whitespace-nowrap rounded-full border px-4 text-[13px] font-semibold transition-shadow ${
-                      active
-                        ? "border-[#50ac40] bg-[#50ac40] text-white shadow-[0px_4px_12px_0px_rgba(80,172,64,0.35)]"
-                        : "border-[#e7e7e7] bg-[#f9f9f9] text-[#5b7575] hover:border-[#50ac40]/40"
-                    }`}
-                  >
-                    {cat === "All" ? "All" : cat}
-                  </button>
-                );
-              })}
+            <div className="relative">
+              <div
+                className="flex gap-2 overflow-x-auto whitespace-nowrap pe-8 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                role="tablist"
+              >
+                {CATEGORIES.map((cat) => {
+                  const active = activeCat === cat;
+                  return (
+                    <button
+                      key={cat}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => selectCategory(cat)}
+                      className={`flex h-[41px] shrink-0 items-center justify-center whitespace-nowrap rounded-full border px-4 text-[13px] font-semibold transition-shadow ${
+                        active
+                          ? "border-[#50ac40] bg-[#50ac40] text-white shadow-[0px_4px_12px_0px_rgba(80,172,64,0.35)]"
+                          : "border-[#e7e7e7] bg-[#f9f9f9] text-[#5b7575] hover:border-[#50ac40]/40"
+                      }`}
+                    >
+                      {cat === "All" ? "All" : cat}
+                    </button>
+                  );
+                })}
+              </div>
+              <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-white to-transparent" />
             </div>
           </div>
         </section>
@@ -222,6 +230,9 @@ function ShopPageInner() {
                     </div>
                   ))}
                 </div>
+              </div>
+              <div className="flex justify-center">
+                <ViewMoreChevron href="/shop/section/asbeza-bundles">See more</ViewMoreChevron>
               </div>
             </section>
           )}

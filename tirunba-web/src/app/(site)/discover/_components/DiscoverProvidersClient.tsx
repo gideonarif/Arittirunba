@@ -47,26 +47,29 @@ export default function DiscoverProvidersClient({ category }: { category: Discov
       </section>
 
       <section className="bg-white px-4 py-3 sm:px-6 xl:px-[100px]">
-        <div className="mx-auto w-full max-w-[1521px] overflow-x-auto pb-1">
-          <div className="flex min-w-max gap-2">
-            {FILTERS.map((item) => {
-              const active = item === filter;
-              return (
-                <button
-                  key={item}
-                  type="button"
-                  onClick={() => setFilter(item)}
-                  className={[
-                    "h-8 rounded-[32px] px-4 text-[12px] transition-colors",
-                    active
-                      ? "border border-[var(--color-primary)] border-t-4 bg-white font-semibold text-[#012730]"
-                      : "border border-[#f2f2f2] bg-white text-[#5b7575]",
-                  ].join(" ")}
-                >
-                  {item}
-                </button>
-              );
-            })}
+        <div className="mx-auto w-full max-w-[1521px]">
+          <div className="relative">
+            <div className="flex min-w-max gap-2 overflow-x-auto pb-1 pe-8 whitespace-nowrap [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              {FILTERS.map((item) => {
+                const active = item === filter;
+                return (
+                  <button
+                    key={item}
+                    type="button"
+                    onClick={() => setFilter(item)}
+                    className={[
+                      "h-8 shrink-0 rounded-[32px] px-4 text-[12px] transition-colors",
+                      active
+                        ? "border border-[var(--color-primary)] border-t-4 bg-white font-semibold text-[#012730]"
+                        : "border border-[#f2f2f2] bg-white text-[#5b7575]",
+                    ].join(" ")}
+                  >
+                    {item}
+                  </button>
+                );
+              })}
+            </div>
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-white to-transparent" />
           </div>
         </div>
       </section>

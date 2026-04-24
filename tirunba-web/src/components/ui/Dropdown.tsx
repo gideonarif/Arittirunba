@@ -203,6 +203,7 @@ export default function Dropdown(props: DropdownProps) {
 
 
   const [open, setOpen] = useState(false);
+  const [isMobileSheet, setIsMobileSheet] = useState(false);
 
   const [menuPos, setMenuPos] = useState<MenuPos | null>(null);
 
@@ -246,11 +247,22 @@ export default function Dropdown(props: DropdownProps) {
 
   }, []);
 
+  useEffect(() => {
+    function updateViewportMode() {
+      if (typeof window === "undefined") return;
+      setIsMobileSheet(window.innerWidth < 640);
+    }
+
+    updateViewportMode();
+    window.addEventListener("resize", updateViewportMode);
+    return () => window.removeEventListener("resize", updateViewportMode);
+  }, []);
+
 
 
   useLayoutEffect(() => {
 
-    if (!open) {
+    if (!open || isMobileSheet) {
 
       setMenuPos(null);
 
@@ -284,7 +296,7 @@ export default function Dropdown(props: DropdownProps) {
 
     };
 
-  }, [open]);
+  }, [open, isMobileSheet]);
 
 
 
@@ -356,9 +368,10 @@ export default function Dropdown(props: DropdownProps) {
 
 
 
-  const menuPanel =
+  const desktopMenuPanel =
 
     open &&
+    !isMobileSheet &&
 
     menuPos &&
 
@@ -456,6 +469,68 @@ export default function Dropdown(props: DropdownProps) {
 
     );
 
+  const mobileSheetPanel =
+    open &&
+    isMobileSheet &&
+    mounted &&
+    createPortal(
+      <div className="fixed inset-0 z-[220] flex items-end bg-black/45 sm:hidden">
+        <button
+          type="button"
+          aria-label="Close menu"
+          onClick={() => setOpen(false)}
+          className="absolute inset-0"
+        />
+        <div className="relative z-[221] max-h-[82vh] w-full overflow-hidden rounded-t-[18px] bg-white">
+          <div className="flex items-center justify-between border-b border-[#e7e7e7] px-4 py-3">
+            <p className="text-[15px] font-semibold text-[#012730]">{label}</p>
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              className="rounded-full border border-[#e7e7e7] px-3 py-1 text-[12px] font-semibold text-[#5b7575]"
+            >
+              Close
+            </button>
+          </div>
+          <div className="max-h-[calc(82vh-56px)] overflow-y-auto px-4 py-3">
+            {variant === "single" ? (
+              <div className="flex flex-col gap-2">
+                {options.map((opt) => (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    onClick={() => toggleSingle(opt.value)}
+                    className={`w-full rounded-[10px] border px-4 py-3 text-left text-[15px] font-medium transition-colors ${
+                      selectedSingle === opt.value
+                        ? "border-[#50ac40] bg-[#f6fbf5] text-[#012730]"
+                        : "border-[#e7e7e7] bg-white text-[#5b7575]"
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <div className="flex flex-col gap-2">
+                {options.map((opt) => (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    onClick={() => toggleMulti(opt.value)}
+                    className="flex w-full items-center gap-3 rounded-[10px] border border-[#e7e7e7] bg-white px-4 py-3 text-left"
+                  >
+                    <MiniCheckbox checked={selectedMulti.includes(opt.value)} />
+                    <span className="text-[15px] font-medium text-[#5b7575]">{opt.label}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>,
+      document.body,
+    );
+
 
 
   /* ── Render ─────────────────────────────────────────────────────────── */
@@ -518,7 +593,8 @@ export default function Dropdown(props: DropdownProps) {
 
 
 
-      {menuPanel}
+      {desktopMenuPanel}
+      {mobileSheetPanel}
 
     </div>
 

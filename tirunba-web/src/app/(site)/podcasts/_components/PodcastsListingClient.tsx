@@ -126,27 +126,30 @@ export default function PodcastsListingClient() {
         </div>
 
         <FilterToolbarSection className="mt-4 rounded-[14px] border border-[#f2f2f2] !px-3 !py-3 sm:!px-4" aria-label="Filter podcasts">
-          <div className="mx-auto flex max-w-[1320px] flex-col gap-4 lg:flex-row lg:flex-wrap lg:items-center lg:gap-4">
-            <div className="flex min-w-0 flex-wrap items-center gap-2">
-              {quickTabs.map((tab) => {
-                const active = quickFilter === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => setQuickFilter(tab.id)}
-                    className={`inline-flex h-[37px] shrink-0 items-center justify-center rounded-full px-5 text-[13px] font-medium leading-[19.5px] transition-colors ${
-                      active
-                        ? "bg-[#50ac40] text-white"
-                        : "border border-solid border-[#e7e7e7] bg-[#f9f9f9] text-[#5b7575] hover:border-[#50ac40] hover:text-[#50ac40]"
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                );
-              })}
+          <div className="mx-auto flex max-w-[1320px] flex-col gap-4">
+            <div className="relative">
+              <div className="flex min-w-0 items-center gap-2 overflow-x-auto whitespace-nowrap pe-8 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                {quickTabs.map((tab) => {
+                  const active = quickFilter === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setQuickFilter(tab.id)}
+                      className={`inline-flex h-[37px] shrink-0 items-center justify-center rounded-full px-5 text-[13px] font-medium leading-[19.5px] transition-colors ${
+                        active
+                          ? "bg-[#50ac40] text-white"
+                          : "border border-solid border-[#e7e7e7] bg-[#f9f9f9] text-[#5b7575] hover:border-[#50ac40] hover:text-[#50ac40]"
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
+              </div>
+              <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-white to-transparent" />
             </div>
-            <div className="flex min-w-0 flex-1 justify-start lg:justify-end">
+            <div className="relative">
               <div className="w-[min(100%,220px)] min-w-[168px] shrink-0">
                 <Dropdown
                   variant="single"
@@ -159,6 +162,7 @@ export default function PodcastsListingClient() {
                   className="w-full max-w-none min-w-0"
                 />
               </div>
+              <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-white to-transparent sm:hidden" />
             </div>
           </div>
         </FilterToolbarSection>

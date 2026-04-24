@@ -5,3 +5,5 @@ Thumbs.db
 # local logs
 *.log
 *.err.log
+
+.vercel

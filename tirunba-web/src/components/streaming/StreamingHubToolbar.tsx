@@ -49,55 +49,58 @@ export default function StreamingHubToolbar({
       aria-label={ariaLabel}
     >
       <div className="mx-auto flex max-w-[1400px] flex-col gap-4">
-        <div className="flex w-full max-w-full flex-row flex-wrap items-start justify-start gap-3 pb-0.5 lg:justify-end">
-          <div className={DROPDOWN_WRAP}>
-            <Dropdown
-              variant="single"
-              label={highlightsLabel}
-              placeholder={highlightsPlaceholder}
-              options={highlightsOptions}
-              value={highlightsValue}
-              onChange={onHighlightsChange}
-              closedBorderClassName={FIGMA_DROPDOWN_STROKE}
-              className="max-w-none w-full min-w-0"
-            />
+        <div className="relative">
+          <div className="flex w-full max-w-full flex-row items-start justify-start gap-3 overflow-x-auto whitespace-nowrap pb-0.5 pe-8 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:justify-end">
+            <div className={DROPDOWN_WRAP}>
+              <Dropdown
+                variant="single"
+                label={highlightsLabel}
+                placeholder={highlightsPlaceholder}
+                options={highlightsOptions}
+                value={highlightsValue}
+                onChange={onHighlightsChange}
+                closedBorderClassName={FIGMA_DROPDOWN_STROKE}
+                className="max-w-none w-full min-w-0"
+              />
+            </div>
+            <div className={DROPDOWN_WRAP}>
+              <Dropdown
+                variant="single"
+                label={categoryLabel}
+                placeholder={categoryOptions.find((o) => o.value === "all")?.label ?? "All"}
+                options={categoryOptions}
+                value={categoryValue}
+                onChange={onCategoryChange}
+                closedBorderClassName={FIGMA_DROPDOWN_STROKE}
+                className="max-w-none w-full min-w-0"
+              />
+            </div>
+            <div className={DROPDOWN_WRAP}>
+              <Dropdown
+                variant="multi"
+                label={languageLabel}
+                placeholder="All languages"
+                options={languageOptions}
+                value={selectedLanguages}
+                onChange={onLanguagesChange}
+                closedBorderClassName={FIGMA_DROPDOWN_STROKE}
+                className="max-w-none w-full min-w-0"
+              />
+            </div>
+            <div className={DROPDOWN_WRAP}>
+              <Dropdown
+                variant="multi"
+                label="Streamer"
+                placeholder="All streamers"
+                options={streamerOptions}
+                value={selectedStreamers}
+                onChange={onStreamersChange}
+                closedBorderClassName={FIGMA_DROPDOWN_STROKE}
+                className="max-w-none w-full min-w-0"
+              />
+            </div>
           </div>
-          <div className={DROPDOWN_WRAP}>
-            <Dropdown
-              variant="single"
-              label={categoryLabel}
-              placeholder={categoryOptions.find((o) => o.value === "all")?.label ?? "All"}
-              options={categoryOptions}
-              value={categoryValue}
-              onChange={onCategoryChange}
-              closedBorderClassName={FIGMA_DROPDOWN_STROKE}
-              className="max-w-none w-full min-w-0"
-            />
-          </div>
-          <div className={DROPDOWN_WRAP}>
-            <Dropdown
-              variant="multi"
-              label={languageLabel}
-              placeholder="All languages"
-              options={languageOptions}
-              value={selectedLanguages}
-              onChange={onLanguagesChange}
-              closedBorderClassName={FIGMA_DROPDOWN_STROKE}
-              className="max-w-none w-full min-w-0"
-            />
-          </div>
-          <div className={DROPDOWN_WRAP}>
-            <Dropdown
-              variant="multi"
-              label="Streamer"
-              placeholder="All streamers"
-              options={streamerOptions}
-              value={selectedStreamers}
-              onChange={onStreamersChange}
-              closedBorderClassName={FIGMA_DROPDOWN_STROKE}
-              className="max-w-none w-full min-w-0"
-            />
-          </div>
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-white to-transparent" />
         </div>
       </div>
     </section>

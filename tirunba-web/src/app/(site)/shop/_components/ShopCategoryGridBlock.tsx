@@ -21,7 +21,7 @@ export default function ShopCategoryGridBlock({ section }: { section: ShopCatego
       className="flex h-full flex-col gap-4 rounded-2xl border border-[#e7e7e7] bg-white p-4 shadow-[0px_16px_32px_-12px_rgba(88,92,95,0.1)] sm:p-5"
       aria-labelledby={`shop-cat-${section.id}`}
     >
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+      <div className="flex flex-col gap-3 sm:gap-4">
         <div className="flex min-w-0 flex-col gap-1">
           <h2
             id={`shop-cat-${section.id}`}
@@ -31,7 +31,6 @@ export default function ShopCategoryGridBlock({ section }: { section: ShopCatego
           </h2>
           <p className="text-[13px] leading-snug text-[#5b7575] lg:text-[14px] lg:leading-5">{section.subtitle}</p>
         </div>
-        <ChevronLink href={section.seeMoreHref}>See more</ChevronLink>
       </div>
       <div className="grid grid-cols-2 gap-2 sm:gap-3 md:gap-3">
         {section.tiles.map((t) => (
@@ -43,6 +42,9 @@ export default function ShopCategoryGridBlock({ section }: { section: ShopCatego
             className="!w-full min-w-0 !max-w-none h-[120px] sm:h-[136px] md:h-[148px] lg:h-[156px]"
           />
         ))}
+      </div>
+      <div className="flex justify-center">
+        <ChevronLink href={section.seeMoreHref}>See more</ChevronLink>
       </div>
     </section>
   );

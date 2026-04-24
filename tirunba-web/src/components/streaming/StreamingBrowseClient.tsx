@@ -140,7 +140,7 @@ export default function StreamingBrowseClient() {
                 const visible = row.slice(0, PREVIEW_COUNT);
                 return (
                   <section key={id} aria-labelledby={`movie-section-${id}`}>
-                    <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+                    <div className="mb-6 flex flex-col gap-3">
                       <div className="flex flex-col">
                         <h2
                           id={`movie-section-${id}`}
@@ -149,13 +149,6 @@ export default function StreamingBrowseClient() {
                           {title}
                         </h2>
                       </div>
-                      <button
-                        type="button"
-                        onClick={() => setMovieHighlight(id)}
-                        className="self-start text-[14px] font-semibold text-[#5b7575] transition-colors hover:text-[#50ac40] sm:self-auto"
-                      >
-                        See more →
-                      </button>
                     </div>
                     <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:gap-5">
                       {visible.map((item) => (
@@ -172,6 +165,15 @@ export default function StreamingBrowseClient() {
                           }}
                         />
                       ))}
+                    </div>
+                    <div className="mt-4 flex justify-center">
+                      <button
+                        type="button"
+                        onClick={() => setMovieHighlight(id)}
+                        className="inline-flex min-h-10 items-center justify-center rounded-full border border-[#e7e7e7] bg-white px-5 text-[14px] font-semibold text-[#5b7575] transition-colors hover:border-[#50ac40] hover:text-[#50ac40]"
+                      >
+                        See more →
+                      </button>
                     </div>
                   </section>
                 );

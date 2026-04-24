@@ -162,51 +162,55 @@ function ListingStickyRow() {
         data-name="NewsPageInner"
         data-node-id="499:20260"
       >
-        <div
-          className="flex w-full flex-wrap items-center gap-2.5 py-0.5 sm:gap-3"
-          data-name="Container"
-          data-node-id="499:20261"
-        >
-          {LISTING_NAV_TABS.map((tab) => {
-            const active = activeType === tab.id;
-            const isLive = tab.id === "Live";
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setTab(tab.id)}
-                data-name="Tabs"
-                className={`inline-flex shrink-0 items-center justify-center gap-2 rounded-[32px] border border-solid px-3.5 py-2 text-left text-[14px] font-semibold leading-[18px] transition-colors ${
-                  active
-                    ? "border-[#50ac40] border-t-[3px] bg-white text-[#012730]"
-                    : "border-[#e7e7e7] bg-[#f9f9f9] text-[#5b7575] hover:border-[#50ac40]/40 hover:text-[#012730]"
-                }`}
-              >
-                {isLive ? (
-                  active ? (
-                    <span
-                      className="size-2 shrink-0 rounded-full bg-[#5b7575]/60"
-                      aria-hidden
-                      data-name="Text"
-                    />
+        <div className="relative">
+          <div
+            className="flex w-full items-center gap-2.5 overflow-x-auto whitespace-nowrap py-0.5 pe-8 sm:gap-3"
+            style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+            data-name="Container"
+            data-node-id="499:20261"
+          >
+            {LISTING_NAV_TABS.map((tab) => {
+              const active = activeType === tab.id;
+              const isLive = tab.id === "Live";
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setTab(tab.id)}
+                  data-name="Tabs"
+                  className={`inline-flex shrink-0 items-center justify-center gap-2 rounded-[32px] border border-solid px-3.5 py-2 text-left text-[14px] font-semibold leading-[18px] transition-colors ${
+                    active
+                      ? "border-[#50ac40] border-t-[3px] bg-white text-[#012730]"
+                      : "border-[#e7e7e7] bg-[#f9f9f9] text-[#5b7575] hover:border-[#50ac40]/40 hover:text-[#012730]"
+                  }`}
+                >
+                  {isLive ? (
+                    active ? (
+                      <span
+                        className="size-2 shrink-0 rounded-full bg-[#5b7575]/60"
+                        aria-hidden
+                        data-name="Text"
+                      />
+                    ) : (
+                      <span className="size-2 shrink-0 rounded-full bg-[#5b7575]/40" aria-hidden />
+                    )
                   ) : (
-                    <span className="size-2 shrink-0 rounded-full bg-[#5b7575]/40" aria-hidden />
-                  )
-                ) : (
-                  <span className="flex shrink-0 text-current">{tab.icon}</span>
-                )}
-                <span className="whitespace-nowrap">{tab.label}</span>
-                {isLive && active && (
-                  <span
-                    className="inline-flex h-[17px] shrink-0 items-center rounded-full bg-[#d00416] px-1.5 text-[9px] font-bold leading-none text-white"
-                    data-name="Text"
-                  >
-                    LIVE
-                  </span>
-                )}
-              </button>
-            );
-          })}
+                    <span className="flex shrink-0 text-current">{tab.icon}</span>
+                  )}
+                  <span className="whitespace-nowrap">{tab.label}</span>
+                  {isLive && active && (
+                    <span
+                      className="inline-flex h-[17px] shrink-0 items-center rounded-full bg-[#d00416] px-1.5 text-[9px] font-bold leading-none text-white"
+                      data-name="Text"
+                    >
+                      LIVE
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-white to-transparent" />
         </div>
       </div>
     </div>

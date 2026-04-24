@@ -94,29 +94,38 @@ export default function EventsHubToolbar({
 }) {
   return (
     <FilterToolbarSection aria-label="Filter events">
-      <div className="mx-auto flex max-w-[1400px] flex-col gap-4 lg:flex-row lg:flex-wrap lg:items-center lg:gap-4">
-        <div className="flex min-w-0 flex-wrap items-center gap-4">
-          {EVENT_FORMAT_PILLS.map((pill) => {
-            const active = activeFormat === pill;
-            return (
-              <button
-                key={pill}
-                type="button"
-                onClick={() => onFormatChange(pill)}
-                className={`inline-flex h-[37px] shrink-0 items-center justify-center rounded-full px-5 text-[13px] font-medium leading-[19.5px] transition-colors ${
-                  active
-                    ? "bg-[#50ac40] text-white"
-                    : "border border-solid border-[#e7e7e7] bg-[#f9f9f9] text-[#5b7575] hover:border-[#50ac40] hover:text-[#50ac40]"
-                }`}
-              >
-                {pill}
-              </button>
-            );
-          })}
+      <div className="mx-auto flex max-w-[1400px] flex-col gap-4">
+        <div className="relative">
+          <div
+            className="flex min-w-0 items-center gap-4 overflow-x-auto whitespace-nowrap pe-8"
+            style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+          >
+            {EVENT_FORMAT_PILLS.map((pill) => {
+              const active = activeFormat === pill;
+              return (
+                <button
+                  key={pill}
+                  type="button"
+                  onClick={() => onFormatChange(pill)}
+                  className={`inline-flex h-[37px] shrink-0 items-center justify-center rounded-full px-5 text-[13px] font-medium leading-[19.5px] transition-colors ${
+                    active
+                      ? "bg-[#50ac40] text-white"
+                      : "border border-solid border-[#e7e7e7] bg-[#f9f9f9] text-[#5b7575] hover:border-[#50ac40] hover:text-[#50ac40]"
+                  }`}
+                >
+                  {pill}
+                </button>
+              );
+            })}
+          </div>
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-white to-transparent" />
         </div>
 
-        <div className="flex min-w-0 flex-1 justify-start lg:justify-end">
-          <div className="flex w-full max-w-full flex-row flex-wrap items-start justify-start gap-3 pb-0.5 pt-1 lg:w-auto lg:max-w-none lg:flex-nowrap lg:justify-end">
+        <div className="relative">
+          <div
+            className="flex w-full max-w-full flex-row items-start justify-start gap-3 overflow-x-auto whitespace-nowrap pb-0.5 pe-8 pt-1"
+            style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+          >
             <div className="w-[min(100%,220px)] min-w-[168px] shrink-0">
               <Dropdown
                 variant="single"
@@ -142,6 +151,7 @@ export default function EventsHubToolbar({
               />
             </div>
           </div>
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-white to-transparent" />
         </div>
       </div>
     </FilterToolbarSection>

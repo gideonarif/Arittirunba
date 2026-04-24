@@ -189,16 +189,12 @@ function CategoriesTwoColumnSection({
 /* ── Section header ──────────────────────────────────────────────────── */
 function SectionTitle({ label, title, href }: { label?: string; title: string; href?: string }) {
   void label;
+  void href;
   return (
-    <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+    <div className="mb-6 flex flex-col gap-3">
       <div className="flex flex-col">
         <h2 className="text-[28px] font-semibold leading-[36px] text-[#012730]">{title}</h2>
       </div>
-      {href ? (
-        <Link href={href} className="text-[14px] font-semibold text-[#5b7575] hover:text-[#50ac40] transition-colors whitespace-nowrap">
-          View all →
-        </Link>
-      ) : null}
     </div>
   );
 }
@@ -221,16 +217,10 @@ function HubPreviewSection({
   if (preview.length === 0) return null;
   return (
     <section className="px-4 sm:px-6 lg:px-12 xl:px-[100px] py-10">
-      <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div className="mb-6 flex flex-col gap-3">
         <div className="flex flex-col">
           <h2 className="text-[28px] font-semibold leading-[36px] text-[#012730]">{title}</h2>
         </div>
-        <Link
-          href={`/news?tab=${encodeURIComponent(tab)}`}
-          className="text-[14px] font-semibold text-[#5b7575] hover:text-[#50ac40] transition-colors whitespace-nowrap"
-        >
-          See more →
-        </Link>
       </div>
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {preview.map((a) => (
@@ -250,6 +240,14 @@ function HubPreviewSection({
             />
           </div>
         ))}
+      </div>
+      <div className="mt-6 flex justify-center">
+        <Link
+          href={`/news?tab=${encodeURIComponent(tab)}`}
+          className="inline-flex min-h-10 items-center justify-center rounded-full border border-[#e7e7e7] bg-white px-5 text-[14px] font-semibold text-[#5b7575] transition-colors hover:border-[#50ac40] hover:text-[#50ac40]"
+        >
+          See more →
+        </Link>
       </div>
     </section>
   );

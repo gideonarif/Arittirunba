@@ -146,8 +146,12 @@ export default function NewsHubToolbar({
       data-name="Section"
       data-node-id="499:18854"
     >
-      <div className="flex flex-col gap-3 lg:flex-row lg:flex-wrap lg:items-center lg:gap-2.5">
-        <div className="flex min-w-0 flex-wrap items-center gap-2.5">
+      <div className="flex flex-col gap-3">
+        <div className="relative">
+          <div
+            className="flex min-w-0 items-center gap-2.5 overflow-x-auto whitespace-nowrap pe-8"
+            style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+          >
           {categoryRow.map((cat) => {
             const active = activeCategory === cat;
             return (
@@ -166,10 +170,15 @@ export default function NewsHubToolbar({
               </button>
             );
           })}
+          </div>
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-white to-transparent" />
         </div>
 
-        <div className="flex min-w-0 flex-1 justify-start lg:justify-end">
-          <div className="flex w-full max-w-full flex-row flex-wrap items-start justify-start gap-2.5 pb-0 pt-0.5 lg:w-auto lg:max-w-none lg:flex-nowrap lg:justify-end">
+        <div className="relative">
+          <div
+            className="flex w-full max-w-full items-start justify-start gap-2.5 overflow-x-auto whitespace-nowrap pe-8 pb-0 pt-0.5"
+            style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+          >
             {variant === "full" && (
               <div className="w-[min(100%,220px)] min-w-[168px] shrink-0">
                 <Dropdown
@@ -197,6 +206,7 @@ export default function NewsHubToolbar({
               />
             </div>
           </div>
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-white to-transparent" />
         </div>
       </div>
 

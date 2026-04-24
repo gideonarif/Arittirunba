@@ -79,16 +79,29 @@ export default function PublicationsBrowseBody({
           onSeeMore={showSeeMore ? () => onRequestPrimaryTab(targetTab) : undefined}
         />
         {preview.length > 0 ? (
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {preview.map((item) => (
-              <PublicationMagazineCompactCard
-                key={item.id}
-                item={item}
-                href={`/publications/${item.id}`}
-                className={item.primary === "newspaper" ? ethiopicClassName : undefined}
-              />
-            ))}
-          </div>
+          <>
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+              {preview.map((item) => (
+                <PublicationMagazineCompactCard
+                  key={item.id}
+                  item={item}
+                  href={`/publications/${item.id}`}
+                  className={item.primary === "newspaper" ? ethiopicClassName : undefined}
+                />
+              ))}
+            </div>
+            {showSeeMore ? (
+              <div className="flex justify-center pt-1">
+                <button
+                  type="button"
+                  onClick={() => onRequestPrimaryTab(targetTab)}
+                  className="inline-flex min-h-10 items-center justify-center rounded-full border border-[#e7e7e7] bg-white px-5 text-sm font-semibold text-[#012730] transition-colors hover:border-[#50ac40] hover:text-[#50ac40]"
+                >
+                  See more
+                </button>
+              </div>
+            ) : null}
+          </>
         ) : (
           <p className="text-sm text-[#5b7575]">No items match these filters.</p>
         )}

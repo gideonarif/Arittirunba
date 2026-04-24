@@ -4,6 +4,7 @@
  */
 
 import { Noto_Sans_Ethiopic } from "next/font/google";
+import { Suspense } from "react";
 import PublicationsPageClient from "./PublicationsPageClient";
 
 const notoEthiopic = Noto_Sans_Ethiopic({
@@ -13,5 +14,9 @@ const notoEthiopic = Noto_Sans_Ethiopic({
 });
 
 export default function PublicationsPage() {
-  return <PublicationsPageClient ethiopicClassName={notoEthiopic.className} />;
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[#f9f9f9]" />}>
+      <PublicationsPageClient ethiopicClassName={notoEthiopic.className} />
+    </Suspense>
+  );
 }
